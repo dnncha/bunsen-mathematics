@@ -16,7 +16,7 @@ review:
   status: "self-assessed"
   notes: "AI review concerned the written argument. No claim of independent formal review."
 status:
-  scope: "Partial. Graph lower bounds, rigidity of six witnesses, separation of classes and quotient bounds with complete and incomplete array obstructions. The graph reduction, sharp graph upper bounds and exhaustion remain informal."
+  scope: "Graph maxima and shape restrictions of Theorem 1. Partial classification. Exhaustion of labels, uniqueness beyond the six witnesses and Corollary 2 remain informal."
   sorry_count: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
@@ -74,9 +74,33 @@ status:
       file: Holes.lean
     - declaration: GirthFourteen.noFourDisjoint
       file: Four.lean
+    - declaration: GirthFourteen.denseBipartite
+      file: Dense.lean
+    - declaration: GirthFourteen.onlyPairs
+      file: Near.lean
+    - declaration: GirthFourteen.arrayBound
+      file: Arrays.lean
+    - declaration: GirthFourteen.sharpQuotient
+      file: Sharp.lean
+    - declaration: GirthFourteen.quadratic
+      file: Theorem.lean
+    - declaration: GirthFourteen.sharpOrder
+      file: Theorem.lean
+    - declaration: GirthFourteen.ceilingIff
+      file: Theorem.lean
+    - declaration: GirthFourteen.Packing.sharp
+      file: Theorem.lean
+    - declaration: GirthFourteen.maximum18
+      file: Theorem.lean
+    - declaration: GirthFourteen.maximum20
+      file: Theorem.lean
+    - declaration: GirthFourteen.maximum22
+      file: Theorem.lean
+    - declaration: GirthFourteen.maximum24
+      file: Theorem.lean
 alignment:
   section: "1–3, 5 and 6"
-  hypotheses: "Bounds uses the rectangle rule on complete arrays. Examples uses explicit adjacency lists without any reduction hypothesis."
+  hypotheses: "Theorem starts from finite simple connected graphs with minimum degree at least two, girth at least fourteen and total domination within the indicated budget. Quotient and array hypotheses are derived in Lean."
   witnesses: "The suffix eligible proves simplicity, connectivity, minimum degree two or more, girth at least fourteen and total domination within budget. The suffix unique proves equality up to permutation with the initial segment of the budget size."
   separation: "distinct68 and distinct88 exclude isomorphisms of the corresponding unmarked graphs."
   conclusions:
@@ -88,3 +112,15 @@ alignment:
     GirthFourteen.strictLinks: "Under the additional rectangle rule, the link ceiling is strict for m at least 10."
     GirthFourteen.noTwoDisjoint: "No five-by-six array with two disjoint diagonal holes."
     GirthFourteen.noFourDisjoint: "No six-by-six array with four disjoint diagonal holes."
+    GirthFourteen.denseBipartite: "Dense triangle-free quotients on nine to twelve vertices are bipartite."
+    GirthFourteen.onlyPairs: "Only pairs survive at or above the four target counts."
+    GirthFourteen.arrayBound: "Sharp occupied cell ceiling and restrictions on hole positions."
+    GirthFourteen.sharpQuotient: "Sharp quotient link ceilings and equality shapes."
+    GirthFourteen.quadratic: "Universal graph order bound and strictness from m equal to ten onwards."
+    GirthFourteen.sharpOrder: "The order plus 32 is at most 10m for m from nine through twelve."
+    GirthFourteen.ceilingIff: "For m at least four the quadratic ceiling is attained exactly through nine."
+    GirthFourteen.Packing.sharp: "A packing at equality has no unused endpoints and a classified quotient shape."
+    GirthFourteen.maximum18: "The exact maximum for budget 18 is 58."
+    GirthFourteen.maximum20: "The exact maximum for budget 20 is 68."
+    GirthFourteen.maximum22: "The exact maximum for budget 22 is 78."
+    GirthFourteen.maximum24: "The exact maximum for budget 24 is 88."

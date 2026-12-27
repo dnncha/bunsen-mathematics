@@ -8,13 +8,15 @@ Research note 1 · 27 December 2026 · Version 1.1 · [BibTeX](citation.bib)
 
 How large can a connected simple graph be if every vertex has at least two neighbours, every cycle has length at least fourteen and at most 24 chosen vertices give everyone a chosen neighbour? The proof gives 88 and identifies both optimal graphs. The corresponding answers for 18, 20 and 22 chosen vertices are 58, 68 and 78.
 
-The paper proves the bounds and classification without computation. The programs below test the constructions and a separate finite enumeration. They cannot exclude a mistake in the reduction to this finite problem.
+The paper proves the bounds and classification without computation. The programs below test the constructions and a separate finite enumeration. The Lean development below checks the reduction and bounds directly.
 
 ## Written proof and Lean
 
 The [research record](https://bunsen.science/mathematics/girth-fourteen/) links the paper and citation. The [release history](history.md) records the contributions and review limits.
 
-**Partial formalization.** Lean proves the lower bounds for every even budget from 8 through 24 and distinguishes the two examples at each of 20 and 24. It also proves uniqueness of the qualifying set in each of the six examples at budgets 18 through 24. The universal graph upper bounds and exhaustion of isomorphism classes still rely on the written proof.
+**The graph maxima are formalized. The isomorphism classification is partial.** Lean proves the quadratic ceiling, the full range of budgets attaining it and the exact maxima of 58, 68, 78 and 88. It proves that every qualifying set at those four maxima has the full budget and restricts the unmarked quotient to the listed shapes. For the six explicit examples it checks uniqueness of the qualifying set and distinguishes the two examples at each of 20 and 24. Exhaustion of the endpoint labellings, uniqueness of the qualifying set in an arbitrary extremizer and the matching correspondence of Corollary 2 still rely on the written proof.
+
+Start with [Theorem.lean](Theorem.lean) for the numerical results and `Packing.sharp` for the universal equality conditions. `Maximum r n` asserts existence at order n and an upper bound on **every** eligible graph for that budget. `Eligible` uses an adjacency list on the initial segment of the natural numbers. `Girth` quantifies over all simple closed walks of length at least three. `Dominates` requires a selected neighbour for every vertex, including each selected one.
 
 With Lean 4.16.0 and its bundled standard library, run the following command at the repository root.
 
@@ -24,6 +26,10 @@ sh replay.sh
 
 The script compiles each module in a temporary build directory and compares the reported dependencies with [axioms.txt](axioms.txt). The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The finite checks use Lean kernel reduction.
 
+* [Stars.lean](Stars.lean) extracts a star cover from any given total dominating set. [Census.lean](Census.lean) counts its pairs and larger stars. The argument works with the original budget inequality throughout.
+* [Walk.lean](Walk.lean) shortens detours to simple paths. [Links.lean](Links.lean) applies girth to exclude internal links and prove uniqueness of links between trees. [Lifts.lean](Lifts.lean) derives the triangle and rectangle conditions. [Count.lean](Count.lean) covers the vertices by the chosen set and link endpoints.
+* [Near.lean](Near.lean) rules out larger stars near the four maxima. In the exceptional configuration the neighbours of a pair would need a two-colouring. [Dense.lean](Dense.lean) uses a maximal independent set containing a largest neighbourhood. An edge in the complement would force too many missing cross edges. This replaces the shortest odd cycle argument.
+* [Placement.lean](Placement.lean), [Shapes.lean](Shapes.lean) and [Arrays.lean](Arrays.lean) handle arbitrary hole placements. [Sharp.lean](Sharp.lean) combines the restrictions for the marked quotient and retains the shape information, including the distinction between four and six affected vertices at order 88.
 * [Bounds.lean](Bounds.lean) proves agreement and excludes the two complete arrays in Section 2 under the rectangle rule.
 * [Quotient.lean](Quotient.lean) counts links from the triangle restriction in Section 1. It uses a largest neighbourhood of pairs in place of a maximum independent set. The link bound includes the penalty for larger stars. At equality the proof extracts two balanced lists with all edges between them. [Strict.lean](Strict.lean) extracts five vertices from each list for budgets at least 20 and applies `noK55`. The hypotheses concern the quotient, including its size budget and endpoint rule.
 * [Holes.lean](Holes.lean) excludes a five-by-six array with two disjoint holes at (0,0) and (1,1). Summing pair distances saturates the column capacities. The parity of the sum of three distances in the five common columns forces three full rows to agree in the first column, contradicting saturation.
