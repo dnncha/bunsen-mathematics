@@ -14,13 +14,22 @@ The paper proves the bounds and classification without computation. The programs
 
 The [research record](https://bunsen.science/mathematics/girth-fourteen/) links the paper and citation. The [release history](history.md) records the contributions and review limits.
 
-Run the following command using Lean 4.16.0 and its bundled standard library.
+**Partial formalization.** Lean proves the lower bounds for every even budget from 8 through 24 and distinguishes the two examples at each of 20 and 24. It also proves uniqueness of the qualifying set in each of the six examples at budgets 18 through 24. The universal graph upper bounds and exhaustion of isomorphism classes still rely on the written proof.
+
+With Lean 4.16.0 and its bundled standard library, run the following command at the repository root.
 
 ```sh
-lean -j1 Bounds.lean
+sh replay.sh
 ```
 
-The formal premise is a pair of binary endpoint functions on a completely filled rectangle array. Every rectangle has at least two switches. From that premise, `agreement` proves that two ordered rows disagree at least once on any three ordered columns. `noK55` and `noK47` then exclude the two complete arrays in Section 2. See [formalization.yaml](formalization.yaml). All three axiom reports contain only `propext` and `Quot.sound`. The global theorem, including the reduction from graphs and the classification of incomplete arrays, is not formalized.
+The script compiles each module in a temporary build directory and compares the reported dependencies with [axioms.txt](axioms.txt). The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The finite checks use Lean kernel reduction.
+
+* [Bounds.lean](Bounds.lean) proves agreement and excludes the two complete arrays in Section 2 under the rectangle rule.
+* [Graph.lean](Graph.lean) represents the vertices by the numbers below the order. The adjacency lists must be duplicate-free, symmetric, loopless and closed on these vertices. `certified` proves connectivity by descent, checks total domination including the chosen vertices and rules out short simple cycles by following every walk without immediate reversal for up to thirteen edges.
+* [Rigidity.lean](Rigidity.lean) shows that omitting any of the designated vertices would force two replacements. The first replacements are distinct across omissions and the second ones are outside that entire list. An edge between degrees four and three distinguishes the two examples at each repeated order.
+* [Examples.lean](Examples.lean) gives explicit adjacency lists in the vertex order of `classification.py`. Each `_eligible` theorem checks the graph itself. Each `_unique` theorem quantifies over all total dominating sets within budget, up to permutation. The two order-88 examples are `g88same` and `g88different`, using the sixth rows E2 and E3 respectively.
+
+See [formalization.yaml](formalization.yaml) for the statement map. The tagged [v1.1 supplement](https://github.com/dnncha/bunsen-mathematics/tree/girth14-v1.1) preserves the earlier scope described in the PDF.
 
 ## Check the examples and the classification
 

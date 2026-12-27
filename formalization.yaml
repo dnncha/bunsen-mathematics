@@ -3,7 +3,7 @@ project:
   name: "Bunsen Mathematics, Research note 1"
   authors: ["Bunsen Mathematics"]
   license: "NOASSERTION"
-  description: "Agreement and forbidden complete arrays in a two-label rectangle system."
+  description: "Graph constructions, rigidity of their dominating sets and forbidden arrays."
 sources:
   - title: "Maximum order under total domination at girth fourteen"
     id: "https://bunsen.science/mathematics/girth-fourteen/paper.pdf"
@@ -16,9 +16,9 @@ review:
   status: "self-assessed"
   notes: "AI review concerned the written argument. No claim of independent formal review."
 status:
-  scope: "Lemma 5 and its two complete-array obstructions only. The graph reduction, classification and global bounds require the written proof."
+  scope: "Partial. Graph lower bounds, rigidity of six witnesses, separation of classes and complete-array obstructions. Upper bounds and exhaustion remain informal."
   sorry_count: 0
-  axioms: ["propext", "Quot.sound"]
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: GirthFourteen.agreement
       file: Bounds.lean
@@ -26,9 +26,49 @@ status:
       file: Bounds.lean
     - declaration: GirthFourteen.noK47
       file: Bounds.lean
+    - declaration: GirthFourteen.distinct68
+      file: Examples.lean
+    - declaration: GirthFourteen.distinct88
+      file: Examples.lean
+    - declaration: GirthFourteen.g16_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g22_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g30_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g38_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g48_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g58_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g58_unique
+      file: Examples.lean
+    - declaration: GirthFourteen.g68A_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g68A_unique
+      file: Examples.lean
+    - declaration: GirthFourteen.g68B_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g68B_unique
+      file: Examples.lean
+    - declaration: GirthFourteen.g78_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g78_unique
+      file: Examples.lean
+    - declaration: GirthFourteen.g88different_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g88different_unique
+      file: Examples.lean
+    - declaration: GirthFourteen.g88same_eligible
+      file: Examples.lean
+    - declaration: GirthFourteen.g88same_unique
+      file: Examples.lean
 alignment:
-  section: "2"
-  hypotheses: "Every occupied rectangle has at least two switches in the binary endpoint labels. The arrays in this file are completely occupied."
+  section: "2, 5 and 6"
+  hypotheses: "Bounds uses the rectangle rule on complete arrays. Examples uses explicit adjacency lists without any reduction hypothesis."
+  witnesses: "The suffix eligible proves simplicity, connectivity, minimum degree two or more, girth at least fourteen and total domination within budget. The suffix unique proves equality up to permutation with the initial segment of the budget size."
+  separation: "distinct68 and distinct88 exclude isomorphisms of the corresponding unmarked graphs."
   conclusions:
     GirthFourteen.agreement: "For any two ordered rows and three ordered columns there is a column-end disagreement."
     GirthFourteen.noK55: "No 5 by 5 complete array satisfies the rectangle rule."
