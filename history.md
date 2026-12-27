@@ -1,8 +1,8 @@
 # Version history
 
-## Research note 1 · Version 1.2 candidate · 27 December 2026
+## Research note 1 · Version 1.2 · 27 December 2026
 
-Page 3 cites the cycle lift in Kang and Pirot, Proposition 9, and counts the pair edges used by a lifted four-cycle. Page 9 distinguishes the radius equality in Zhu and Wang. The figure, matching and source links now open the indicated pages. Theorem 1, Corollary 2 and the verification programs are unchanged.
+Page 3 cites the cycle lift in Kang and Pirot, Proposition 9, and counts the pair edges used by a lifted four-cycle. Page 9 distinguishes the radius equality in Zhu and Wang. The figure, matching and source links now open the indicated pages. Qirui Zhu pointed out the earlier reference and the triangle-free variant proved separately on page 3. Theorem 1 and Corollary 2 are unchanged. This supplement includes the Lean proofs of both results developed since v1.1.
 
 ## Research note 1 · Version 1.1 · 27 December 2026
 

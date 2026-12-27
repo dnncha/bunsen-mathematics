@@ -94,11 +94,11 @@ If a triangle-free $H$ on $m$ pairs is nonbipartite, a shortest odd cycle has le
 \]
 For $m=10,11,12$ the maxima over odd $5\le h\le m$ are $21,26,31$, respectively. Thus $H$ is bipartite in every case of interest.
 
-Represent the parts by rows and columns. Label the two vertices of each pair 0 and 1 independently. Each edge occupies one cell. An empty cell is a \emph{hole}. Four occupied cells on two rows and two columns form a \emph{rectangle}. An occupied cell carries the marks $(x,y)$ of its link, first at the row, then at the column. A \emph{switch} at a corner of a rectangle means that the two links there use different vertices of the pair.
+Use rows and columns for the two parts. Label each pair independently by 0 and 1. An edge fills its cell with its marks $(x,y)$ at the row and column respectively. An empty cell is a \emph{hole}. Four filled cells on two rows and two columns form a \emph{rectangle}. A corner \emph{switches} if its two links use different members of the pair.
 
-Kang and Pirot~\cite[Proposition~9]{kp} lift an $\ell$-cycle after matching contraction by restoring at most $\ell$ matching edges. Here we count exactly which pair edges the lift uses. The four pair trees are disjoint, so the paths through them form a simple cycle with the four links. Each link contributes at most three edges including its attachments, and each switch adds one pair edge. With $s$ switches we have $14\le 12+s$, so every rectangle has at least two switches.
+Kang and Pirot~\cite[Proposition~9]{kp} lift an $\ell$-cycle after matching contraction by restoring at most $\ell$ matching edges. Here the four disjoint pair trees give a simple lift. Each link with its attachments contributes at most three edges. Exactly the $s$ switches add pair edges, so $14\le12+s$. Every rectangle therefore has at least two switches (Figure~1, page~\pageref{example}).
 
-At equality in \eqref{order} every link has two private outside endpoints, so it forms a three-edge path between its marks. The rectangle rule is then sufficient. A cycle projects to a nonempty closed trail of distinct links in the simple bipartite graph $H$. Its length in links is even and at least four. Four links give a rectangle, and six already contribute eighteen edges. Figure~1 on page~\pageref{example} gives an example.
+\sub{Sufficiency.} At equality in \eqref{order} each link gives a three-edge path with two private interior vertices. We thank Qirui Zhu for the reference above and for observing that a simple triangle-free quotient of pairs suffices here. Suppose every four-cycle has at least two switches. Any cycle uses whole paths and projects to a nonempty closed trail of distinct links. The trail contains a cycle, so it has at least four links. With four it is a four-cycle and the lift has length $12+s\ge14$. Five paths alone contribute fifteen edges.
 
 \sub{Lemma 5 (agreement bound).} \emph{Any two rows agree in their $y$ labels in at most two common columns.} Among three agreements, two columns would use the same $x$ at the first row, leaving at most one switch. At two agreements the $x$ labels must switch on \emph{both} rows.
 
@@ -242,7 +242,7 @@ By the classification, in every realization the selected set is exactly the set 
 
 \sub{What changes beyond 24?} The proof uses two distinct facts near equality. The forest consists of pairs and the quotient is bipartite. For larger budgets the rectangle rule still forbids a complete five-by-five array on pairs, but this alone does not force either fact. A natural next question is whether every extremizer at budget 26 still has a minimum total dominating set inducing a matching.
 
-\sub{Formal scope.} The supplement includes a Lean 4 proof of Lemma 5 for complete arrays and of the two obstructions $K_{5,5}$ and $K_{4,7}$. The formal hypothesis is the rectangle rule. The passage from graphs to that rule, the arguments for incomplete arrays, and the classification are proved here in ordinary mathematical prose.
+\sub{Formal scope.} The supplement includes Lean 4.16.0 proofs of Theorem~1, including the classification up to isomorphism, and Corollary~2. The Lean proof uses finite calculations checked by the kernel for parts of the classification. The written proof is independent of enumeration. The separate observation on triangle-free quotients on page~3 is proved in prose.
 
 \newpage
 \heading{7\quad Earlier work and verification}\phantomsection\label{sources}

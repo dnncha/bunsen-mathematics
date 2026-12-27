@@ -47,7 +47,7 @@ The script checks three independent groups of modules in parallel, then their de
 * [Rigidity.lean](Rigidity.lean) shows that omitting any of the designated vertices would force two replacements. The first replacements are distinct across omissions and the second ones are outside that entire list. An edge between degrees four and three distinguishes the two examples at each repeated order.
 * [Examples.lean](Examples.lean) gives explicit adjacency lists in the vertex order of `classification.py`. Each `_eligible` theorem checks the graph itself. Each `_unique` theorem quantifies over all total dominating sets within budget, up to permutation. The two order-88 examples are `g88same` and `g88different`, using the sixth rows E2 and E3 respectively.
 
-See [formalization.yaml](formalization.yaml) for the statement map. The tagged [v1.1 supplement](https://github.com/dnncha/bunsen-mathematics/tree/girth14-v1.1) preserves the earlier scope described in the PDF.
+See [formalization.yaml](formalization.yaml) for the statement map. The separate observation about triangle-free quotients on page 3 has a written proof. It is outside the formal claims above.
 
 ### How the classification is checked
 
@@ -101,5 +101,7 @@ The check compares perfect matchings and tests for alternating six-cycles by loo
 ## Contributions and review
 
 Donncha O’Toole founded and directed the Bunsen research programme and commissioned separate AI reviews of the proof.
+
+We thank Qirui Zhu for pointing us to the cycle lift in [Kang and Pirot, Proposition 9](https://arxiv.org/pdf/1511.08826v2#page=11) and for observing that triangle-freeness suffices in the construction with private three-edge connectors. The two-switch condition follows from the length count on page 3. [Zhu and Wang, Section 4](https://hexagonmath.org/pdf/2611.01277v1#page=5) use a related endpoint argument under a radius equality.
 
 Bunsen's automated search identified the 78-vertex witness under a supplied reduction and search rule. OpenAI Codex developed the direct classification and the 88-vertex result, and prepared the text. Gemini Neon and Helium were used for adversarial checks. This is a preprint. Human peer review and historical priority are open. Please report counterexamples and earlier references through [GitHub issues](https://github.com/dnncha/bunsen-mathematics/issues). Include the version and the precise step in question.
