@@ -14,7 +14,7 @@ The paper proves the bounds and classification without computation. The programs
 
 The [research record](https://bunsen.science/mathematics/girth-fourteen/) links the paper and citation. The [release history](history.md) records the contributions and review limits.
 
-**Lean proves Theorem 1, including the isomorphism classification.** The combined statement is [theorem1 in Conclusion.lean](Conclusion.lean). It gives the quadratic ceiling and equality range, all four maxima and the unique qualifying set in every extremizer at those maxima. The set induces a perfect matching. [Structure.lean](Structure.lean) also identifies the set by degree. The distinguished matching correspondence of Corollary 2 remains outside this formalization.
+**Lean proves Theorem 1, including the isomorphism classification.** The combined statement is [theorem1 in Conclusion.lean](Conclusion.lean). It gives the quadratic ceiling and equality range, all four maxima and the unique qualifying set in every extremizer at those maxima. The set induces a perfect matching. [Structure.lean](Structure.lean) also identifies the set by degree. [Corollary.lean](Corollary.lean) proves the four matching maxima and the correspondence of isomorphism classes.
 
 | Budget | Maximum order | Lean theorem | Representatives |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ With Lean 4.16.0 and its bundled standard library, run the following command at 
 sh replay.sh
 ```
 
-The script compiles each module in a temporary build directory and compares the reported dependencies with [axioms.txt](axioms.txt). The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The finite checks use Lean kernel reduction.
+The script checks three independent groups of modules in parallel, then their dependents, in a temporary build directory and compares the reported dependencies with [axioms.txt](axioms.txt). The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The finite checks use Lean kernel reduction.
 
 * [Stars.lean](Stars.lean) extracts a star cover from any given total dominating set. [Census.lean](Census.lean) counts its pairs and larger stars. The argument works with the original budget inequality throughout.
 * [Walk.lean](Walk.lean) shortens detours to simple paths. [Links.lean](Links.lean) applies girth to exclude internal links and prove uniqueness of links between trees. [Lifts.lean](Lifts.lean) derives the triangle and rectangle conditions. [Count.lean](Count.lean) covers the vertices by the chosen set and link endpoints.
@@ -55,6 +55,18 @@ See [formalization.yaml](formalization.yaml) for the statement map. The tagged [
 2. [Pattern.lean](Pattern.lean) and [ShortRows.lean](ShortRows.lean) use the rectangle rule to constrain each additional row. [Tokens.lean](Tokens.lean) checks the finite calculation that gives twelve patterns per base. [Normalize.lean](Normalize.lean) proves that the actual array occurs in the resulting list of cases.
 3. [Boards.lean](Boards.lean) constructs the cases and checks the proposed permutations and endpoint reversals at every cell, including holes. [Moves.lean](Moves.lean) supplies 115 certificates for each of three bases. [Classification.lean](Classification.lean) obtains one standard array for each of budgets 18 and 22 and at most two for each of 20 and 24.
 4. [Relabel.lean](Relabel.lean) compares two arrays with the same standard form. [Transport.lean](Transport.lean) and [Isomorphism.lean](Isomorphism.lean) carry the resulting relabelling back to the original graph, including both interior vertices of every path. The explicit nonisomorphic representatives then exhaust the classes.
+
+[Deletion.lean](Deletion.lean) checks all six deletions on the explicit adjacency lists. Removing one pair and the eight interior vertices on its incident paths takes either graph at 88 to the graph at 78. The two deletions there give the graphs at 68. Each of these has a deletion giving the graph at 58.
+
+### Distinguished matchings
+
+[Matched.lean](Matched.lean) names a vertex by its matching pair and a Boolean endpoint. The matching edges are implicit. Each ordered pair of distinct names has a list of the endpoint combinations joined by other edges. Simplicity excludes duplicate combinations. The model initially allows several different edges between two pairs. The degree condition gives each endpoint at least one further neighbour, and connectivity says that a colouring constant along links is constant on all pairs.
+
+A cycle is written starting just after a nonmatching edge. A visit records the pair entered, the endpoint reached and the endpoint used to leave. Changing endpoints traverses the matching edge. Disjoint visits enforce simplicity, including when a cycle visits the same pair twice at different endpoints. A visit costs one edge plus one for a change. The girth condition excludes costs three through five. Three visits costing six are precisely an alternating six-cycle.
+
+[Cycles.lean](Cycles.lean) derives the quotient conditions. [MatchingBound.lean](MatchingBound.lean) uses them to bound the number of edges. [Suppression.lean](Suppression.lean) and [Compression.lean](Compression.lean) verify compression in the reverse direction. [Signed.lean](Signed.lean) describes matching-preserving isomorphisms by permutations of the pairs and independent reversals of endpoints. [Bijection.lean](Bijection.lean) states and proves the correspondence from representatives. The proof of [corollary2](Corollary.lean) gives maxima of 29, 34, 39 and 44 edges and both directions of the correspondence at equality. It uses the common classification instead of following the paper’s expansion argument for the upper bound.
+
+The external catalogue comparison and historical priority are outside the Lean statements.
 
 ## Check the examples and the classification
 

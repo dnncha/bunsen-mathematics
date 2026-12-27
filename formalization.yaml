@@ -16,7 +16,7 @@ review:
   status: "self-assessed"
   notes: "AI review concerned the written argument. No claim of independent formal review."
 status:
-  scope: "Theorem 1 including the graph isomorphism classification and unique qualifying sets. Corollary 2 remains informal."
+  scope: "Theorem 1 including the graph isomorphism classification and unique qualifying sets, the deletion chain and Corollary 2 including the matching correspondence."
   sorry_count: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
@@ -126,9 +126,19 @@ status:
       file: Conclusion.lean
     - declaration: GirthFourteen.theorem1
       file: Conclusion.lean
+    - declaration: GirthFourteen.deletionChain
+      file: Deletion.lean
+    - declaration: GirthFourteen.Matched.bound
+      file: MatchingBound.lean
+    - declaration: GirthFourteen.Matched.project
+      file: MatchingBound.lean
+    - declaration: GirthFourteen.Matched.optimum
+      file: Corollary.lean
+    - declaration: GirthFourteen.corollary2
+      file: Corollary.lean
 alignment:
-  section: "Theorem 1"
-  hypotheses: "Theorem starts from finite simple connected graphs with minimum degree at least two, girth at least fourteen and total domination within the indicated budget. Quotient and array hypotheses are derived in Lean."
+  section: "Theorem 1 and Corollary 2"
+  hypotheses: "Theorem starts from finite simple connected graphs with minimum degree at least two, girth at least fourteen and total domination within the indicated budget. Quotient and array hypotheses are derived in Lean. In the corollary, vertices are the two Boolean endpoints of each matching pair. A cycle lists successive pair visits and both endpoint choices at each visit."
   witnesses: "The suffix eligible proves simplicity, connectivity, minimum degree two or more, girth at least fourteen and total domination within budget. The suffix unique proves equality up to permutation with the initial segment of the budget size."
   separation: "distinct68 and distinct88 exclude isomorphisms of the corresponding unmarked graphs."
   conclusions:
@@ -166,3 +176,8 @@ alignment:
     GirthFourteen.classes22: "Every qualifying graph of order 78 at budget 22 is isomorphic to g78."
     GirthFourteen.classes24: "Every qualifying graph of order 88 at budget 24 is isomorphic to g88same or g88different."
     GirthFourteen.theorem1: "The general order bound, equality range, four exact maxima, class counts and uniqueness of the qualifying matching set."
+    GirthFourteen.deletionChain: "Removing each indicated pair and the interiors of its incident paths gives the smaller representative, for all six deletions."
+    GirthFourteen.Matched.bound: "Upper bound on twice the edge count and equality shapes for arbitrary graphs with a distinguished matching."
+    GirthFourteen.Matched.project: "Every extremal graph at these four budgets compresses to an optimal graph with a distinguished matching."
+    GirthFourteen.Matched.optimum: "Optimality is equivalent to attaining the claimed edge count."
+    GirthFourteen.corollary2: "Maximum edge counts at orders 18 through 24 in steps of two and correspondence on isomorphism classes with distinguished matching."

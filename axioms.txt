@@ -1,3 +1,6 @@
+'GirthFourteen.Matched.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthFourteen.Matched.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthFourteen.Matched.project' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.Packing.liftRelabel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.Packing.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.agreement' depends on axioms: [propext, Quot.sound]
@@ -8,10 +11,12 @@
 'GirthFourteen.classes22' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.classes24' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthFourteen.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.covers48' does not depend on any axioms
 'GirthFourteen.covers80' does not depend on any axioms
 'GirthFourteen.covers96' does not depend on any axioms
 'GirthFourteen.degreeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthFourteen.deletionChain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.denseBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.distinct68' depends on axioms: [propext, Quot.sound]
 'GirthFourteen.distinct88' depends on axioms: [propext, Quot.sound]
