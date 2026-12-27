@@ -2,7 +2,7 @@
 
 **Bunsen Mathematics**
 
-Research note 1 · 27 December 2026 · Version 1.1 · [BibTeX](citation.bib)
+Research note 1 · 27 December 2026 · Version 1.2 · [BibTeX](citation.bib)
 
 [Read the article and try the rectangle test](https://bunsen.science/mathematics/girth-fourteen/explore/) · [Paper](paper.pdf) · [LaTeX](paper.tex)
 

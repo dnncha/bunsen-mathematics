@@ -1,5 +1,9 @@
 # Version history
 
+## Research note 1 · Version 1.2 candidate · 27 December 2026
+
+Page 3 cites the cycle lift in Kang and Pirot, Proposition 9, and counts the pair edges used by a lifted four-cycle. Page 9 distinguishes the radius equality in Zhu and Wang. The figure, matching and source links now open the indicated pages. Theorem 1, Corollary 2 and the verification programs are unchanged.
+
 ## Research note 1 · Version 1.1 · 27 December 2026
 
 Bunsen Mathematics is the institutional author. Donncha O’Toole founded and directed the Bunsen research programme and commissioned separate AI reviews of the proof. This revision adds the byline, contribution credit and citation metadata and resets the paper in Latin Modern Roman. The statements, proofs and verification code are unchanged. [Version 1.1](https://github.com/dnncha/bunsen-mathematics/releases/tag/girth14-v1.1) · [Original release](https://github.com/dnncha/bunsen-mathematics/releases/tag/girth14-v1).

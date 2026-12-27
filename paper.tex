@@ -7,7 +7,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Bunsen Mathematics, Research Note 1}
-\fancyhead[R]{\small Preprint v1.1\quad 27 December 2026}
+\fancyhead[R]{\small Preprint v1.2\quad 27 December 2026}
 \fancyfoot[L]{\small\color{ink}Total domination at girth fourteen}
 \fancyfoot[R]{\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0pt}
@@ -23,7 +23,7 @@
 {\centering
 {\large\bfseries Maximum order under total domination at girth fourteen\par}
 {\large Bunsen Mathematics\par}
-{\small Research Note 1 \enspace $\cdot$ \enspace Preprint v1.1 \enspace $\cdot$ \enspace 27 December 2026\par}
+{\small Research Note 1 \enspace $\cdot$ \enspace Preprint v1.2 \enspace $\cdot$ \enspace 27 December 2026\par}
 }
 \sub{Abstract.} We determine the maximum order of a connected graph of minimum degree at least two and girth at least fourteen with total domination number at most $r$ for every even $r$ from 8 to 24. The quadratic bound is sharp for even budgets 8 through 18 and strict thereafter. At $r=20,22,24$ the maxima are $68,78,88$. We classify all extremal graphs at budgets 18, 20, 22 and 24. In particular, both extremal graphs of order 88 arise by extending the unique extremal graph of order 78. The proof reduces the problem to a constraint on four-cycles in a bipartite graph with two labels at each vertex. At order 24 an alternating-cycle restriction on a perfect matching lowers the classical girth-six edge maximum from 45 to 44.
 
@@ -94,7 +94,9 @@ If a triangle-free $H$ on $m$ pairs is nonbipartite, a shortest odd cycle has le
 \]
 For $m=10,11,12$ the maxima over odd $5\le h\le m$ are $21,26,31$, respectively. Thus $H$ is bipartite in every case of interest.
 
-Represent the parts by rows and columns. Label the two vertices of each pair 0 and 1 independently. Each edge occupies one cell. An empty cell is a \emph{hole}. Four occupied cells on two rows and two columns form a \emph{rectangle}. An occupied cell carries the marks $(x,y)$ of its link, first at the row, then at the column. A \emph{switch} at a corner of a rectangle means that the two links there use different vertices of the pair. Every occupied rectangle has at least two switches, since its lifted cycle has length at most twelve plus their number.
+Represent the parts by rows and columns. Label the two vertices of each pair 0 and 1 independently. Each edge occupies one cell. An empty cell is a \emph{hole}. Four occupied cells on two rows and two columns form a \emph{rectangle}. An occupied cell carries the marks $(x,y)$ of its link, first at the row, then at the column. A \emph{switch} at a corner of a rectangle means that the two links there use different vertices of the pair.
+
+Kang and Pirot~\cite[Proposition~9]{kp} lift an $\ell$-cycle after matching contraction by restoring at most $\ell$ matching edges. Here we count exactly which pair edges the lift uses. The four pair trees are disjoint, so the paths through them form a simple cycle with the four links. Each link contributes at most three edges including its attachments, and each switch adds one pair edge. With $s$ switches we have $14\le 12+s$, so every rectangle has at least two switches.
 
 At equality in \eqref{order} every link has two private outside endpoints, so it forms a three-edge path between its marks. The rectangle rule is then sufficient. A cycle projects to a nonempty closed trail of distinct links in the simple bipartite graph $H$. Its length in links is even and at least four. Four links give a rectangle, and six already contribute eighteen edges. Figure~1 on page~\pageref{example} gives an example.
 
@@ -178,7 +180,7 @@ Each full row uses both marks in each of $P,Q$, and each short row uses each mar
 \sub{Deletion.} Delete a pair together with the interiors of its incident paths. At order 88 deleting the last extra row leaves the unique graph at 78. There, deleting $E_1$ or $R_1$ yields the two different graphs at 68. Deleting both yields the graph at 58. Each of these deletions removes two selected vertices and eight interior vertices.
 
 \newpage
-\heading{Reading the construction}\label{example}
+\heading{Reading the construction}\phantomsection\label{example}
 \sub{Figure 1.} In these two rectangles, the four corners are pairs of selected vertices. The thin segments are paths of length three. Each white dot is an interior vertex. A blue segment is an edge within a pair that the cycle must traverse. Unused partners are omitted.
 \begin{center}
 \setlength{\unitlength}{1pt}
@@ -236,15 +238,15 @@ By the classification, in every realization the selected set is exactly the set 
 
 \sub{Smaller budgets.} For $4\le m\le8$ take the first $\fl{m/2}$ rows in the order $00,11,01,10$ and the first $\lceil m/2\rceil$ columns in the order $P_0,P_1,Q_0,Q_1$. Each row uses both marks because the $P$ columns are present, and rows $00,11$ use both marks in every column. The resulting graph is connected, has minimum degree at least two and inherits the rectangle property. This proves the remaining lower bounds and completes the proof. \hfill$\square$
 
-\sub{Matching correspondence.}\label{matching} Let $F$ be a simple connected graph of order $2m$, minimum degree at least two and girth at least six, with a distinguished perfect matching $M$ that has no alternating six-cycle. Such a cycle would alternate between edges of $M$ and edges outside it. Replace each nonmatching edge by a path of length three with fresh interior vertices. A cycle of length $h$ with $j$ matching edges becomes one of length $3h-2j$. Since $j\le\fl{h/2}$, the only obstruction at girth six or higher is an alternating six-cycle. The expanded graph has twice as many vertices as the original has edges, with the matching endpoints totally dominating. Conversely, suppress the interiors of the paths in any classified graph. The suppressed graph is simple because its quotient is simple. Its minimum degree is at least two. An alternating six-cycle would expand to twelve edges. A cycle of length at most four would expand to length at most twelve. A five-cycle using a matching edge would expand to length at most thirteen, and one using none would project to an odd closed walk in a bipartite quotient. Consequently $2|E(F)|\le B_{14}(2m)$, and each extremal construction yields equality on compression. The degree characterization recovers the matching from the expanded graph. Compression and expansion are therefore inverse on isomorphism classes with distinguished matching at the maximum.
+\sub{Matching correspondence.}\phantomsection\label{matching} Let $F$ be a simple connected graph of order $2m$, minimum degree at least two and girth at least six, with a distinguished perfect matching $M$ that has no alternating six-cycle. Such a cycle would alternate between edges of $M$ and edges outside it. Replace each nonmatching edge by a path of length three with fresh interior vertices. A cycle of length $h$ with $j$ matching edges becomes one of length $3h-2j$. Since $j\le\fl{h/2}$, the only obstruction at girth six or higher is an alternating six-cycle. The expanded graph has twice as many vertices as the original has edges, with the matching endpoints totally dominating. Conversely, suppress the interiors of the paths in any classified graph. The suppressed graph is simple because its quotient is simple. Its minimum degree is at least two. An alternating six-cycle would expand to twelve edges. A cycle of length at most four would expand to length at most twelve. A five-cycle using a matching edge would expand to length at most thirteen, and one using none would project to an odd closed walk in a bipartite quotient. Consequently $2|E(F)|\le B_{14}(2m)$, and each extremal construction yields equality on compression. The degree characterization recovers the matching from the expanded graph. Compression and expansion are therefore inverse on isomorphism classes with distinguished matching at the maximum.
 
 \sub{What changes beyond 24?} The proof uses two distinct facts near equality. The forest consists of pairs and the quotient is bipartite. For larger budgets the rectangle rule still forbids a complete five-by-five array on pairs, but this alone does not force either fact. A natural next question is whether every extremizer at budget 26 still has a minimum total dominating set inducing a matching.
 
 \sub{Formal scope.} The supplement includes a Lean 4 proof of Lemma 5 for complete arrays and of the two obstructions $K_{5,5}$ and $K_{4,7}$. The formal hypothesis is the rectangle rule. The passage from graphs to that rule, the arguments for incomplete arrays, and the classification are proved here in ordinary mathematical prose.
 
 \newpage
-\heading{7\quad Earlier work and verification}\label{sources}
-\sub{Related reductions.} Song~\cite{song} uses stars for ordinary domination. Zhu and Wang~\cite{zhu} use a quotient on paired vertices for a different question about total domination and centre distances. At girth fourteen we need a restriction on triangles with large stars and a two-switch condition on rectangles. Henning and Yeo~\cite{hy} address a related question by giving upper bounds on the number of vertices needed for total domination. Here a bound on order instead gives a necessary lower bound on that number.
+\heading{7\quad Earlier work and verification}\phantomsection\label{sources}
+\sub{Related reductions.} Song~\cite{song} uses stars for ordinary domination. Under their radius equality, Zhu and Wang~\cite{zhu} show that consecutive connectors use opposite endpoints of each intermediate pair. Here we count switches around a four-cycle. Henning and Yeo~\cite{hy} bound total domination from above.
 
 \sub{Catalogue comparison.} Afzaly's thesis~\cite{cat} credits Yang et al.~\cite{yang} with earlier extremal counts for graphs without cycles of lengths three, four or five. We compare our examples with the public data~\cite{cat}.
 
@@ -252,20 +254,21 @@ At orders 18, 20 and 22 the edge maxima in Corollary 2 coincide with the classic
 
 At order 24 none of the 963 perfect matchings of the listed 45-edge graph avoids alternating six-cycles. At order 88 the two compressions have 44 edges each. The one using $E_3$ becomes the catalogue's 45-edge graph on adding the edge between endpoints labelled 1 in $E_1$ and $E_3$. This introduces an alternating six-cycle for the displayed matching. The one using $E_2$ has diameter four, so adding any edge creates a cycle of length at most five. These catalogue and distance checks are computational observations separate from the proof.
 
-\sub{Reproducibility.} The \href{https://bunsen.science/mathematics/girth-fourteen/verification.zip}{supplement} constructs all six graphs, tests their girth and domination properties and enumerates the feasible assignments of marks at the stated equality counts. It includes the catalogue mappings and instructions for checking the original files. The general upper bound rests on the proof.
+\sub{Reproducibility.} The \href{https://bunsen.science/mathematics/girth-fourteen/verification.zip}{supplement} checks all six constructions and enumerates feasible markings at equality. It includes the catalogue mappings and instructions for checking the original files.
 
 \sub{Contributions and review.} Donncha O'Toole founded and directed the Bunsen research programme and commissioned separate AI reviews of the proof. Bunsen's automated search identified the order 78 and its witness under a supplied reduction and search rule. It stopped at budget 24 with an upper bound of 90. OpenAI Codex developed the direct classification and the order 88 result, ran additional computations and prepared the manuscript. Separate Gemini Neon and Helium sessions examined the proof. This preprint has not undergone independent human peer review. Historical priority remains open.
 
-\href{https://bunsen.science/mathematics/girth-fourteen/}{Bunsen Mathematics, Research note 1, version 1.1}\quad
+\href{https://bunsen.science/mathematics/girth-fourteen/}{Bunsen Mathematics, Research note 1, version 1.2}\quad
 \href{https://github.com/dnncha/bunsen-mathematics/issues}{Corrections and earlier references}
 
 \begingroup
 \small
 \renewcommand{\refname}{\normalsize Selected sources}
-\vspace{-9pt}\begin{thebibliography}{3}
+\vspace{-9pt}\begin{thebibliography}{6}
 \setlength{\itemsep}{2pt}
 \bibitem{song} Y. Song. \href{https://arxiv.org/abs/1512.06338}{Lower bounds for the domination numbers of connected graphs without short cycles}. arXiv:1512.06338.
 \bibitem{zhu} Q. Zhu and J. Wang. \href{https://hexagonmath.org/pdf/2611.01277v1}{Sharp bounds on total domination and mean center distance in four-cycle-free graphs}. Hexagon 2611.01277v1, \S4, Lemma 4.
+\bibitem{kp} R. J. Kang and F. Pirot. \href{https://doi.org/10.1137/15M1035422}{Coloring powers and girth}. SIAM J. Discrete Math. 30 (2016), 1938--1949. \href{https://arxiv.org/pdf/1511.08826v2\#page=11}{arXiv:1511.08826v2, Proposition~9}.
 \bibitem{cat} S. N. Afzaly and B. D. McKay. \href{https://users.cecs.anu.edu.au/~bdm/data/extremal.html}{Extremal graph catalogue}, files \texttt{c345\_n18e29.s6}, \texttt{c345\_n20e34.s6}, \texttt{c345\_n22e39.s6} and \texttt{c345\_n24e45.s6}. See also S. N. Afzaly, \href{https://openresearch-repository.anu.edu.au/bitstream/1885/107385/1/Afzaly\%20Thesis\%202016.pdf}{Generation of graph classes with efficient isomorph rejection}, ANU thesis, 2016, \S3.3.4 and Appendix A.3.
 \bibitem{hy} M. A. Henning and A. Yeo. \href{https://doi.org/10.1007/s00373-008-0797-5}{Total domination in graphs with given girth}. Graphs and Combinatorics, 2008.
 \bibitem{yang} Y. Yang, X. Lin, G. Dong and Y. Zhao. Extremal graphs without three-cycles, four-cycles or five-cycles. Utilitas Mathematica 66 (2004), 249--265. Cited via Afzaly~\cite{cat}.
