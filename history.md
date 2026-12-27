@@ -1,5 +1,9 @@
 # Version history
 
+## Research note 1 · Version 1.1 · 27 December 2026
+
+Bunsen Mathematics is the institutional author. Donncha O’Toole founded and directed the Bunsen research programme and commissioned separate AI reviews of the proof. This revision adds the byline, contribution credit and citation metadata and resets the paper in Latin Modern Roman. The statements, proofs and verification code are unchanged. [Version 1.1](https://github.com/dnncha/bunsen-mathematics/releases/tag/girth14-v1.1) · [Original release](https://github.com/dnncha/bunsen-mathematics/releases/tag/girth14-v1).
+
 ## Research note 1 · Version 1 · 27 December 2026
 
 Initial public release of *Maximum order under total domination at girth fourteen*.

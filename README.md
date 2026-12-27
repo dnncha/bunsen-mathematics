@@ -1,6 +1,8 @@
 # Maximum order under total domination at girth fourteen
 
-Bunsen Mathematics · Research note 1 · 27 December 2026 · Version 1
+**Bunsen Mathematics**
+
+Research note 1 · 27 December 2026 · Version 1.1 · [BibTeX](citation.bib)
 
 [Read the article and try the rectangle test](https://bunsen.science/mathematics/girth-fourteen/explore/) · [Paper](paper.pdf) · [LaTeX](paper.tex)
 
@@ -50,6 +52,8 @@ uv run --no-project --python 3.11 --with-requirements requirements.txt python ve
 
 The check compares perfect matchings and tests for alternating six-cycles by looking for triangles after contraction. At 24 vertices the example labelled “different” extends to the 45-edge catalogue graph by adding edge (9, 11). The example labelled “same” admits no such extension. The saved mappings take construction vertices to catalogue vertices.
 
-## Status and corrections
+## Contributions and review
+
+Donncha O’Toole founded and directed the Bunsen research programme and commissioned separate AI reviews of the proof.
 
 Bunsen's automated search identified the 78-vertex witness under a supplied reduction and search rule. OpenAI Codex developed the direct classification and the 88-vertex result, and prepared the text. Gemini Neon and Helium were used for adversarial checks. This is a preprint. Human peer review and historical priority are open. Please report counterexamples and earlier references through [GitHub issues](https://github.com/dnncha/bunsen-mathematics/issues). Include the version and the precise step in question.

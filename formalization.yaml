@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "Bunsen Mathematics, Research note 1"
-  authors: ["Bunsen Mathematics (automated formalization by OpenAI Codex)"]
+  authors: ["Bunsen Mathematics"]
   license: "NOASSERTION"
   description: "Agreement and forbidden complete arrays in a two-label rectangle system."
 sources:

@@ -1,26 +1,30 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,lmodern,hyperref}
-\definecolor{ink}{HTML}{112041}
-\definecolor{sea}{HTML}{174BD9}
-\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Maximum order under total domination at girth fourteen}}
+\definecolor{ink}{HTML}{151515}
+\definecolor{sea}{HTML}{194D85}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={Bunsen Mathematics},pdftitle={Maximum order under total domination at girth fourteen}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}BUNSEN MATHEMATICS\quad / \quad 01}
-\fancyhead[R]{\small\sffamily\color{ink}Preprint v1\quad 27 December 2026}
-\fancyfoot[L]{\small\sffamily\color{ink}Total domination at girth fourteen}
-\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape Bunsen Mathematics, Research Note 1}
+\fancyhead[R]{\small Preprint v1.1\quad 27 December 2026}
+\fancyfoot[L]{\small\color{ink}Total domination at girth fourteen}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
 \pdfstringdefDisableCommands{\def\quad{ }}
-\newcounter{major}\newcommand{\heading}[1]{\stepcounter{major}\pdfbookmark[1]{#1}{sec\themajor}\par{\color{ink}\sffamily\Large\bfseries #1\par}\medskip}
-\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries #1}\enspace}
+\newcounter{major}\newcommand{\heading}[1]{\stepcounter{major}\pdfbookmark[1]{#1}{sec\themajor}\par{\color{ink}\Large\bfseries #1\par}\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries #1}\enspace}
 \newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \raggedbottom
 \begin{document}
-{\color{ink}\sffamily\huge\bfseries Maximum order under total domination\\[3pt] at girth fourteen\par}
-\medskip
+\thispagestyle{plain}
+{\centering
+{\large\bfseries Maximum order under total domination at girth fourteen\par}
+{\large Bunsen Mathematics\par}
+{\small Research Note 1 \enspace $\cdot$ \enspace Preprint v1.1 \enspace $\cdot$ \enspace 27 December 2026\par}
+}
 \sub{Abstract.} We determine the maximum order of a connected graph of minimum degree at least two and girth at least fourteen with total domination number at most $r$ for every even $r$ from 8 to 24. The quadratic bound is sharp for even budgets 8 through 18 and strict thereafter. At $r=20,22,24$ the maxima are $68,78,88$. We classify all extremal graphs at budgets 18, 20, 22 and 24. In particular, both extremal graphs of order 88 arise by extending the unique extremal graph of order 78. The proof reduces the problem to a constraint on four-cycles in a bipartite graph with two labels at each vertex. At order 24 an alternating-cycle restriction on a perfect matching lowers the classical girth-six edge maximum from 45 to 44.
 
 \sub{The problem.} How few vertices can totally dominate a graph without short cycles? We study the inverse question, fixing the size of the set and maximizing the order. Write $B_g(r)$ for the maximum order of a finite simple connected graph of minimum degree at least two, girth at least $g$ and total domination number at most $r$. A total dominating set $S$ must give \emph{every} vertex a neighbour in $S$, including the members of $S$ themselves.
@@ -250,14 +254,14 @@ At order 24 none of the 963 perfect matchings of the listed 45-edge graph avoids
 
 \sub{Reproducibility.} The \href{https://bunsen.science/mathematics/girth-fourteen/verification.zip}{supplement} constructs all six graphs, tests their girth and domination properties and enumerates the feasible assignments of marks at the stated equality counts. It includes the catalogue mappings and instructions for checking the original files. The general upper bound rests on the proof.
 
-\sub{Contributions and review.} Bunsen's automated search identified the order 78 and its witness under a supplied reduction and search rule. It stopped at budget 24 with an upper bound of 90. OpenAI Codex developed the direct classification and the order 88 result, ran additional computations and prepared the manuscript. Separate Gemini Neon and Helium sessions examined the proof. This preprint has not undergone independent human peer review. Historical priority remains open.
+\sub{Contributions and review.} Donncha O'Toole founded and directed the Bunsen research programme and commissioned separate AI reviews of the proof. Bunsen's automated search identified the order 78 and its witness under a supplied reduction and search rule. It stopped at budget 24 with an upper bound of 90. OpenAI Codex developed the direct classification and the order 88 result, ran additional computations and prepared the manuscript. Separate Gemini Neon and Helium sessions examined the proof. This preprint has not undergone independent human peer review. Historical priority remains open.
 
-\href{https://bunsen.science/mathematics/girth-fourteen/}{Bunsen Mathematics, Research note 1, version 1}\quad
+\href{https://bunsen.science/mathematics/girth-fourteen/}{Bunsen Mathematics, Research note 1, version 1.1}\quad
 \href{https://github.com/dnncha/bunsen-mathematics/issues}{Corrections and earlier references}
 
 \begingroup
 \small
-\renewcommand{\refname}{\normalsize\sffamily\color{sea}Selected sources}
+\renewcommand{\refname}{\normalsize Selected sources}
 \vspace{-9pt}\begin{thebibliography}{3}
 \setlength{\itemsep}{2pt}
 \bibitem{song} Y. Song. \href{https://arxiv.org/abs/1512.06338}{Lower bounds for the domination numbers of connected graphs without short cycles}. arXiv:1512.06338.
