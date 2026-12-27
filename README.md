@@ -8,15 +8,22 @@ Research note 1 · 27 December 2026 · Version 1.1 · [BibTeX](citation.bib)
 
 How large can a connected simple graph be if every vertex has at least two neighbours, every cycle has length at least fourteen and at most 24 chosen vertices give everyone a chosen neighbour? The proof gives 88 and identifies both optimal graphs. The corresponding answers for 18, 20 and 22 chosen vertices are 58, 68 and 78.
 
-The paper proves the bounds and classification without computation. The programs below test the constructions and a separate finite enumeration. The Lean development below checks the reduction and bounds directly.
+The paper proves the bounds and classification without computation. The programs below test the constructions and a separate finite enumeration. The Lean proof uses finite calculations checked by the kernel for parts of the classification.
 
 ## Written proof and Lean
 
 The [research record](https://bunsen.science/mathematics/girth-fourteen/) links the paper and citation. The [release history](history.md) records the contributions and review limits.
 
-**The graph maxima are formalized. The isomorphism classification is partial.** Lean proves the quadratic ceiling, the full range of budgets attaining it and the exact maxima of 58, 68, 78 and 88. It proves that every qualifying set at those four maxima has the full budget and restricts the unmarked quotient to the listed shapes. For every extremizer at those budgets, [Structure.lean](Structure.lean) proves that the qualifying set consists exactly of the vertices of degree at least three, is unique and induces a perfect matching. Lean distinguishes the two examples at each of 20 and 24. Exhaustion of the endpoint labellings and the matching correspondence of Corollary 2 still rely on the written proof.
+**Lean proves Theorem 1, including the isomorphism classification.** The combined statement is [theorem1 in Conclusion.lean](Conclusion.lean). It gives the quadratic ceiling and equality range, all four maxima and the unique qualifying set in every extremizer at those maxima. The set induces a perfect matching. [Structure.lean](Structure.lean) also identifies the set by degree. The distinguished matching correspondence of Corollary 2 remains outside this formalization.
 
-The argument for uniqueness normalizes four full rows by reversing pair endpoints. [Profiles.lean](Profiles.lean) checks the possible seven-bit column patterns by finite reduction in the kernel. [Core.lean](Core.lean) and [Balance.lean](Balance.lean) connect that calculation to arbitrary arrays.
+| Budget | Maximum order | Lean theorem | Representatives |
+| --- | --- | --- | --- |
+| 18 | 58 | `classes18` | `g58` |
+| 20 | 68 | `classes20` | `g68A`, `g68B` |
+| 22 | 78 | `classes22` | `g78` |
+| 24 | 88 | `classes24` | `g88same`, `g88different` |
+
+For example, `classes24` starts with **any** eligible graph on 88 vertices and proves it is isomorphic to one of the two explicit graphs. [Examples.lean](Examples.lean) checks that both qualify and `distinct88` rules out an isomorphism between them. The notion of isomorphism in [Rigidity.lean](Rigidity.lean) requires a permutation of all vertices carrying every adjacency list to the corresponding list up to permutation.
 
 Start with [Theorem.lean](Theorem.lean) for the numerical results and `Packing.sharp` for the universal equality conditions. `Maximum r n` asserts existence at order n and an upper bound on **every** eligible graph for that budget. `Eligible` uses an adjacency list on the initial segment of the natural numbers. `Girth` quantifies over all simple closed walks of length at least three. `Dominates` requires a selected neighbour for every vertex, including each selected one.
 
@@ -41,6 +48,13 @@ The script compiles each module in a temporary build directory and compares the 
 * [Examples.lean](Examples.lean) gives explicit adjacency lists in the vertex order of `classification.py`. Each `_eligible` theorem checks the graph itself. Each `_unique` theorem quantifies over all total dominating sets within budget, up to permutation. The two order-88 examples are `g88same` and `g88different`, using the sixth rows E2 and E3 respectively.
 
 See [formalization.yaml](formalization.yaml) for the statement map. The tagged [v1.1 supplement](https://github.com/dnncha/bunsen-mathematics/tree/girth14-v1.1) preserves the earlier scope described in the PDF.
+
+### How the classification is checked
+
+1. [Core.lean](Core.lean) normalizes four full rows by reversing pair endpoints. [Profiles.lean](Profiles.lean) and [Balance.lean](Balance.lean) restrict each column to one of six seven-bit patterns for its base.
+2. [Pattern.lean](Pattern.lean) and [ShortRows.lean](ShortRows.lean) use the rectangle rule to constrain each additional row. [Tokens.lean](Tokens.lean) checks the finite calculation that gives twelve patterns per base. [Normalize.lean](Normalize.lean) proves that the actual array occurs in the resulting list of cases.
+3. [Boards.lean](Boards.lean) constructs the cases and checks the proposed permutations and endpoint reversals at every cell, including holes. [Moves.lean](Moves.lean) supplies 115 certificates for each of three bases. [Classification.lean](Classification.lean) obtains one standard array for each of budgets 18 and 22 and at most two for each of 20 and 24.
+4. [Relabel.lean](Relabel.lean) compares two arrays with the same standard form. [Transport.lean](Transport.lean) and [Isomorphism.lean](Isomorphism.lean) carry the resulting relabelling back to the original graph, including both interior vertices of every path. The explicit nonisomorphic representatives then exhaust the classes.
 
 ## Check the examples and the classification
 

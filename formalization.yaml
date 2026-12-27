@@ -3,7 +3,7 @@ project:
   name: "Bunsen Mathematics, Research note 1"
   authors: ["Bunsen Mathematics"]
   license: "NOASSERTION"
-  description: "Graph constructions, rigidity of their dominating sets and forbidden arrays."
+  description: "Sharp order bounds and isomorphism classes under total domination at girth fourteen."
 sources:
   - title: "Maximum order under total domination at girth fourteen"
     id: "https://bunsen.science/mathematics/girth-fourteen/paper.pdf"
@@ -16,7 +16,7 @@ review:
   status: "self-assessed"
   notes: "AI review concerned the written argument. No claim of independent formal review."
 status:
-  scope: "Graph maxima and shape restrictions and uniqueness of the qualifying set in Theorem 1. Partial classification. Exhaustion of labels and Corollary 2 remain informal."
+  scope: "Theorem 1 including the graph isomorphism classification and unique qualifying sets. Corollary 2 remains informal."
   sorry_count: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
@@ -104,8 +104,30 @@ status:
       file: Structure.lean
     - declaration: GirthFourteen.uniqueAtMaximum
       file: Structure.lean
+    - declaration: GirthFourteen.tokenChecked
+      file: Tokens.lean
+    - declaration: GirthFourteen.covers48
+      file: Moves.lean
+    - declaration: GirthFourteen.covers80
+      file: Moves.lean
+    - declaration: GirthFourteen.covers96
+      file: Moves.lean
+    - declaration: GirthFourteen.classify
+      file: Classification.lean
+    - declaration: GirthFourteen.Packing.liftRelabel
+      file: Isomorphism.lean
+    - declaration: GirthFourteen.classes18
+      file: Conclusion.lean
+    - declaration: GirthFourteen.classes20
+      file: Conclusion.lean
+    - declaration: GirthFourteen.classes22
+      file: Conclusion.lean
+    - declaration: GirthFourteen.classes24
+      file: Conclusion.lean
+    - declaration: GirthFourteen.theorem1
+      file: Conclusion.lean
 alignment:
-  section: "1–3, 5 and 6"
+  section: "Theorem 1"
   hypotheses: "Theorem starts from finite simple connected graphs with minimum degree at least two, girth at least fourteen and total domination within the indicated budget. Quotient and array hypotheses are derived in Lean."
   witnesses: "The suffix eligible proves simplicity, connectivity, minimum degree two or more, girth at least fourteen and total domination within budget. The suffix unique proves equality up to permutation with the initial segment of the budget size."
   separation: "distinct68 and distinct88 exclude isomorphisms of the corresponding unmarked graphs."
@@ -133,3 +155,14 @@ alignment:
     GirthFourteen.structureAtMaximum: "Every qualifying set uses the full budget and induces a perfect matching. Outside vertices have degree two."
     GirthFourteen.degreeCriterion: "Membership in the set is equivalent to degree at least three."
     GirthFourteen.uniqueAtMaximum: "There is a unique qualifying set up to permutation."
+    GirthFourteen.tokenChecked: "Any compatible short row of length at least four has one of the listed patterns, via clique and Core.extra."
+    GirthFourteen.covers48: "Verified changes of coordinates for base 48."
+    GirthFourteen.covers80: "Verified changes of coordinates for base 80."
+    GirthFourteen.covers96: "Verified changes of coordinates for base 96."
+    GirthFourteen.classify: "Every extremizer admits a standard array with at most two variants."
+    GirthFourteen.Packing.liftRelabel: "A signed relabelling of the pairs respecting links lifts to an isomorphism of the original graphs."
+    GirthFourteen.classes18: "Every qualifying graph of order 58 at budget 18 is isomorphic to g58."
+    GirthFourteen.classes20: "Every qualifying graph of order 68 at budget 20 is isomorphic to g68A or g68B."
+    GirthFourteen.classes22: "Every qualifying graph of order 78 at budget 22 is isomorphic to g78."
+    GirthFourteen.classes24: "Every qualifying graph of order 88 at budget 24 is isomorphic to g88same or g88different."
+    GirthFourteen.theorem1: "The general order bound, equality range, four exact maxima, class counts and uniqueness of the qualifying matching set."

@@ -7,6 +7,8 @@ structure Frame (r : Relation) (rs cs : List Nat) : Prop where
   rows : rs.Nodup
   cols : cs.Nodup
   width : 5 ≤ cs.length
+  order : rs.length ≤ cs.length
+  cap : cs.length ≤ 6
   full : ∃ t : List Nat, t ⊆ rs ∧ t.Nodup ∧ 4 ≤ t.length ∧ ∀ x ∈ t, ∀ y ∈ cs, r x y = true
   degree : ∀ x ∈ rs, 4 ≤ (cs.filter (r x)).length
 
@@ -52,7 +54,7 @@ theorem fromPairs {r : Relation} {rs cs : List Nat} {hs : List Cell}
     have mem := perm.subset (cover i hi j hj e)
     simp at mem
     omega
-  refine ⟨dx,dy,by omega,?_,?_⟩
+  refine ⟨dx,dy,by omega,by omega,by omega,?_,?_⟩
   · let t := (rs.erase x).erase y
     have inc : t ⊆ rs := List.Subset.trans (List.erase_subset _ _) (List.erase_subset _ _)
     have l := erase_size rs x
@@ -86,14 +88,14 @@ theorem frameOfShape {r : Relation} {rs cs : List Nat} (sym : ∀ i j, r i j = r
       | true => rfl
       | false => have := cover i hi j hj e; simp [nil] at this
     left
-    refine ⟨dx,dy,by omega,⟨rs,List.Subset.refl _,dx,by omega,full⟩,?_⟩
+    refine ⟨dx,dy,by omega,by omega,by omega,⟨rs,List.Subset.refl _,dx,by omega,full⟩,?_⟩
     intro i hi
     rw [List.filter_eq_self.mpr (full i hi)]
     omega
   · obtain ⟨⟨x,y⟩,eq⟩ := List.length_eq_one.mp len
     rw [eq] at cover
     left
-    refine ⟨dx,dy,by omega,⟨rs.erase x,List.erase_subset _ _,dx.erase _,
+    refine ⟨dx,dy,by omega,by omega,by omega,⟨rs.erase x,List.erase_subset _ _,dx.erase _,
       by have := erase_size rs x; omega,?_⟩,?_⟩
     · intro i hi j hj
       have ne : i ≠ x := fun h => dx.not_mem_erase (h ▸ hi)
@@ -108,7 +110,7 @@ theorem frameOfShape {r : Relation} {rs cs : List Nat} (sym : ∀ i j, r i j = r
       exact this.2
   · rw [eq] at cover
     left
-    refine ⟨dx,dy,by omega,⟨rs.erase x,List.erase_subset _ _,dx.erase _,
+    refine ⟨dx,dy,by omega,by omega,by omega,⟨rs.erase x,List.erase_subset _ _,dx.erase _,
       by have := erase_size rs x; omega,?_⟩,?_⟩
     · intro i hi j hj
       have ne : i ≠ x := fun h => dx.not_mem_erase (h ▸ hi)
