@@ -4,7 +4,7 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build"
 lean --version
-for module in Bounds Graph Rigidity Examples
+for module in Bounds Quotient Strict Holes Four Graph Rigidity Examples
 do
   lean -j1 -o "$build/$module.olean" "$module.lean" > "$build/$module.log" || {
     cat "$build/$module.log"
