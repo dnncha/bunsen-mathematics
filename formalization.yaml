@@ -16,7 +16,7 @@ review:
   status: "self-assessed"
   notes: "AI review concerned the written argument. No claim of independent formal review."
 status:
-  scope: "Graph maxima and shape restrictions of Theorem 1. Partial classification. Exhaustion of labels, uniqueness beyond the six witnesses and Corollary 2 remain informal."
+  scope: "Graph maxima and shape restrictions and uniqueness of the qualifying set in Theorem 1. Partial classification. Exhaustion of labels and Corollary 2 remain informal."
   sorry_count: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
@@ -98,6 +98,12 @@ status:
       file: Theorem.lean
     - declaration: GirthFourteen.maximum24
       file: Theorem.lean
+    - declaration: GirthFourteen.structureAtMaximum
+      file: Structure.lean
+    - declaration: GirthFourteen.degreeCriterion
+      file: Structure.lean
+    - declaration: GirthFourteen.uniqueAtMaximum
+      file: Structure.lean
 alignment:
   section: "1–3, 5 and 6"
   hypotheses: "Theorem starts from finite simple connected graphs with minimum degree at least two, girth at least fourteen and total domination within the indicated budget. Quotient and array hypotheses are derived in Lean."
@@ -124,3 +130,6 @@ alignment:
     GirthFourteen.maximum20: "The exact maximum for budget 20 is 68."
     GirthFourteen.maximum22: "The exact maximum for budget 22 is 78."
     GirthFourteen.maximum24: "The exact maximum for budget 24 is 88."
+    GirthFourteen.structureAtMaximum: "Every qualifying set uses the full budget and induces a perfect matching. Outside vertices have degree two."
+    GirthFourteen.degreeCriterion: "Membership in the set is equivalent to degree at least three."
+    GirthFourteen.uniqueAtMaximum: "There is a unique qualifying set up to permutation."

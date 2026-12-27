@@ -2,6 +2,7 @@
 'GirthFourteen.agreement' depends on axioms: [propext, Quot.sound]
 'GirthFourteen.arrayBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.ceilingIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthFourteen.degreeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.denseBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.distinct68' depends on axioms: [propext, Quot.sound]
 'GirthFourteen.distinct88' depends on axioms: [propext, Quot.sound]
@@ -37,3 +38,5 @@
 'GirthFourteen.sharpOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.sharpQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GirthFourteen.strictLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthFourteen.structureAtMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthFourteen.uniqueAtMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
