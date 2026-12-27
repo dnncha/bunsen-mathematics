@@ -13,7 +13,7 @@ def horizontal (t : Nat) := bit t 1
 
 def upright (t : Nat) := bit t 0
 
-def compatible (t u : Nat) := t/4 != u/4 && (List.range 4).all fun i =>
+def tokenFits (t u : Nat) := t/4 != u/4 && (List.range 4).all fun i =>
   changes (bit (t/4) i != bit (u/4) i) (horizontal t != horizontal u)
     (vertical (t/4) i != upright t) (vertical (u/4) i != upright u)
 
@@ -57,11 +57,11 @@ def patterns : Nat → List (List Nat)
   | _ => []
 
 def tokenTest (a : Nat) := (tokenPool a).all fun x =>
-  let near := (tokenPool a).filter (compatible x)
+  let near := (tokenPool a).filter (tokenFits x)
   near.all fun y =>
-    let both := near.filter (compatible y)
+    let both := near.filter (tokenFits y)
     both.all fun z =>
-      let last := both.filter (compatible z)
+      let last := both.filter (tokenFits z)
       last.all fun u => last == [u] && (patterns a).any fun l =>
         l.length == 4 && [x,y,z,u].all l.contains
 

@@ -5,7 +5,7 @@ import Normalize
 
 namespace GirthFourteen
 
-theorem certified {A : Nat} (ha : A ∈ bases) {b : Board} (hb : b ∈ trials A) :
+theorem certifiedMove {A : Nat} (ha : A ∈ bases) {b : Board} (hb : b ∈ trials A) :
     ∃ u, verifies b u = true := by
   simp [bases] at ha
   rcases ha with rfl | rfl | rfl
@@ -21,7 +21,7 @@ theorem reduceFrame {r m : Relation} {p rs cs : List Nat} (law : Law r m p)
     ∃ v, (v = true → p.length = 10 ∨ p.length = 12) ∧ Presented r m p (standard p.length v) := by
   obtain ⟨f,h⟩ := hasCore law fr perm
   obtain ⟨A,ha,b,hb,ch⟩ := h.normalize tokenChecked fr
-  obtain ⟨u,hu⟩ := certified ha hb
+  obtain ⟨u,hu⟩ := certifiedMove ha hb
   obtain ⟨size,v,chart⟩ := canonical ch hu
   have eq : b.size = p.length := by rw [size,perm.length_eq,List.length_append]
   rw [eq] at v chart

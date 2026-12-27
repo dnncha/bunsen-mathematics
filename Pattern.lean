@@ -10,14 +10,14 @@ theorem distinctMap {l : List Nat} (nd : l.Nodup) {f : Nat → Nat}
 
 theorem clique (checked : bases.all tokenTest = true) {a : Nat} (ha : a ∈ bases)
     {l : List Nat} (sub : l ⊆ tokenPool a) (nd : l.Nodup) (len : 4 ≤ l.length)
-    (ok : ∀ x ∈ l, ∀ y ∈ l, x ≠ y → compatible x y = true) :
+    (ok : ∀ x ∈ l, ∀ y ∈ l, x ≠ y → tokenFits x y = true) :
     ∃ t ∈ patterns a, l.Perm t := by
   match l with
   | [] | [_] | [_,_] | [_,_,_] => simp at len
   | x::y::z::u::rest =>
-    let near := (tokenPool a).filter (compatible x)
-    let both := near.filter (compatible y)
-    let last := both.filter (compatible z)
+    let near := (tokenPool a).filter (tokenFits x)
+    let both := near.filter (tokenFits y)
+    let last := both.filter (tokenFits z)
     have inside {i : Nat} (hi : i ∈ y::z::u::rest) : i ∈ near :=
       List.mem_filter.mpr ⟨sub (List.mem_cons_of_mem _ hi),
         ok x (by simp) _ (by simp [hi]) (fun eq => (List.nodup_cons.mp nd).1 (eq.symm ▸ hi))⟩
@@ -73,8 +73,8 @@ include h in
 theorem extraOK {i : Nat} (hi : i ∈ rs) (new : i ∉ four f) (a : Nat)
     {k l : Nat} (hk : k ∈ cs) (hl : l ∈ cs) (ne : k ≠ l)
     (ik : r i k = true) (il : r i l = true) :
-    GirthFourteen.compatible (token m f a i k) (token m f a i l) = true := by
-  unfold GirthFourteen.compatible token
+    GirthFourteen.tokenFits (token m f a i k) (token m f a i l) = true := by
+  unfold GirthFourteen.tokenFits token
   simp only [Bool.and_eq_true,bne_iff_ne,List.all_eq_true,List.mem_range,
     (decode _ _ _).1,(decode _ _ _).2.1,(decode _ _ _).2.2]
   refine ⟨fun eq => ne (h.inject a hk hl eq),?_⟩
