@@ -1,0 +1,17 @@
+{
+    "disjoint": {
+        "feasible": 0,
+        "from_bunsen": 0,
+        "unexplained": 0
+    },
+    "same_column": {
+        "feasible": 0,
+        "from_bunsen": 0,
+        "unexplained": 0
+    },
+    "same_row": {
+        "feasible": 144,
+        "from_bunsen": 144,
+        "unexplained": 0
+    }
+}

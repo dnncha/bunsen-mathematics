@@ -1,0 +1,35 @@
+version: "v0.4"
+project:
+  name: "Bunsen Mathematics, Research note 1"
+  authors: ["Bunsen Mathematics (automated formalization by OpenAI Codex)"]
+  license: "NOASSERTION"
+  description: "Agreement and forbidden complete arrays in a two-label rectangle system."
+sources:
+  - title: "Maximum order under total domination at girth fourteen"
+    id: "https://bunsen.science/mathematics/girth-fourteen/paper.pdf"
+    type: article
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+review:
+  status: "self-assessed"
+  notes: "AI review concerned the written argument. No claim of independent formal review."
+status:
+  scope: "Lemma 5 and its two complete-array obstructions only. The graph reduction, classification and global bounds require the written proof."
+  sorry_count: 0
+  axioms: ["propext", "Quot.sound"]
+  main_results:
+    - declaration: GirthFourteen.agreement
+      file: Bounds.lean
+    - declaration: GirthFourteen.noK55
+      file: Bounds.lean
+    - declaration: GirthFourteen.noK47
+      file: Bounds.lean
+alignment:
+  section: "2"
+  hypotheses: "Every occupied rectangle has at least two switches in the binary endpoint labels. The arrays in this file are completely occupied."
+  conclusions:
+    GirthFourteen.agreement: "For any two ordered rows and three ordered columns there is a column-end disagreement."
+    GirthFourteen.noK55: "No 5 by 5 complete array satisfies the rectangle rule."
+    GirthFourteen.noK47: "No 4 by 7 complete array satisfies the rectangle rule."

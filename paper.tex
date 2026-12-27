@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,lmodern,hyperref}
+\definecolor{ink}{HTML}{112041}
+\definecolor{sea}{HTML}{174BD9}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Maximum order under total domination at girth fourteen}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}BUNSEN MATHEMATICS\quad / \quad 01}
+\fancyhead[R]{\small\sffamily\color{ink}Preprint v1\quad 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Total domination at girth fourteen}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcounter{major}\newcommand{\heading}[1]{\stepcounter{major}\pdfbookmark[1]{#1}{sec\themajor}\par{\color{ink}\sffamily\Large\bfseries #1\par}\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries #1}\enspace}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\sffamily\huge\bfseries Maximum order under total domination\\[3pt] at girth fourteen\par}
+\medskip
+\sub{Abstract.} We determine the maximum order of a connected graph of minimum degree at least two and girth at least fourteen with total domination number at most $r$ for every even $r$ from 8 to 24. The quadratic bound is sharp for even budgets 8 through 18 and strict thereafter. At $r=20,22,24$ the maxima are $68,78,88$. We classify all extremal graphs at budgets 18, 20, 22 and 24. In particular, both extremal graphs of order 88 arise by extending the unique extremal graph of order 78. The proof reduces the problem to a constraint on four-cycles in a bipartite graph with two labels at each vertex. At order 24 an alternating-cycle restriction on a perfect matching lowers the classical girth-six edge maximum from 45 to 44.
+
+\sub{The problem.} How few vertices can totally dominate a graph without short cycles? We study the inverse question, fixing the size of the set and maximizing the order. Write $B_g(r)$ for the maximum order of a finite simple connected graph of minimum degree at least two, girth at least $g$ and total domination number at most $r$. A total dominating set $S$ must give \emph{every} vertex a neighbour in $S$, including the members of $S$ themselves.
+
+\sub{Theorem 1.} For integers $m\ge4$,
+\[
+ B_{14}(2m)\le 2m+2\fl{m^2/4},
+ \qquad \text{with equality precisely for }4\le m\le9.
+\]
+The table gives the last equality case and the next three exact values. Classes are counted up to graph isomorphism. In every class shown the graph has a unique total dominating set of size at most $2m$. It induces $m$ disjoint edges.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$2m$ & Bound & $B_{14}(2m)$ & Classes & Possible quotients on the pairs\\
+\midrule
+18 & 58 & 58 & 1 & $K_{4,5}$\\
+20 & 70 & 68 & 2 & $K_{4,6}$ or $K_{5,5}$ minus one edge\\
+22 & 82 & 78 & 1 & $K_{5,6}$ minus two edges at one vertex\\
+24 & 96 & 88 & 2 & $K_{6,6}$ minus a $C_4$ or two disjoint $P_3$'s\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third entry the deleted edges meet in the part of size five. In the last entry the two paths have their middle vertices in the same part. The proof uses no computer enumeration.
+
+\sub{Corollary 2 (distinguished matchings).} In a simple connected graph of order $2m$, minimum degree at least two and girth at least six, suppose a perfect matching has no alternating six-cycle. For $m=9,10,11,12$ the maximum numbers of edges are respectively $29,34,39,44$. The classes above correspond to graphs with the matching distinguished. We give the correspondence on page~\pageref{matching}.
+
+\sub{Proof outline.} A star forest turns the order bound into a count of links between stars. Near the bound, only pairs survive. Each four-cycle on pairs needs at least two changes of endpoint. This local rule first breaks the quadratic bound by forbidding $K_{5,5}$. It then forces a common four-row array from which all six graphs can be read off.
+
+\sub{Why distinguish the matching?} Both 68-vertex graphs compress to the same graph with different matchings. At order 24 the classical girth-six maximum is 45 edges, but requiring a matching as above reduces it to 44. See page~\pageref{sources} for the catalogue comparison.
+
+\newpage
+\heading{1\quad From a dominating set to a quotient}
+Graphs of order $n\le 2m$ are below all the proposed maxima. Take $n>2m$ and enlarge a total dominating set to exactly $2m$ vertices $S$. Adding vertices preserves total domination, so $G[S]$ has no isolated vertices. Retain an inclusion-minimal edge cover of $G[S]$. Its components are stars, since an edge with both ends of degree at least two could be removed. Call a two-vertex star a \emph{pair} and any other a \emph{larger star}. Attach each outside vertex to one chosen neighbour in $S$. Each resulting tree has diameter at most four.
+
+Call all remaining edges \emph{links}. A link within one tree would give a cycle of length at most five, and two links between the same trees one of length at most ten. Contracting the trees therefore gives a simple connected graph $H$ with $k$ vertices and $e$ edges. Each outside vertex needs a link by minimum degree, so
+\begin{equation}
+ n\le 2m+2e. \label{order}
+\end{equation}
+At each end of a link mark the endpoint if it belongs to $S$, otherwise its chosen neighbour. A simple cycle of $h$ links in $H$ lifts along the unique paths in the distinct trees to a cycle of length at most $3h$ plus the sum of the distances between successive marks in each star. A pair contributes at most one, a larger star at most two. A triangle thus needs at least two larger stars. With exactly two, it needs distance one in the pair and two in both larger stars.
+
+\sub{Lemma 3 (link bound).} \emph{We have $e\le\fl{m^2/4}$. Equality forces all stars to be pairs.} Let $b$ count larger stars. Let $\alpha$ be the independence number on the $k-b$ pairs in $H$, and set $d=k-b-\alpha$. The pair neighbours of any vertex are independent by the triangle restriction. Sum the numbers of pair neighbours over the $d$ pairs outside a maximum independent set and the $b$ larger stars. Each contributes at most $\alpha$. Every edge meeting a pair is counted, twice if both ends are among the $d$ pairs. Thus
+\begin{align}
+ e&\le\alpha(d+b)+\tbinom b2, \label{mixed}\\
+ (k+b/2)^2-4e&\ge(\alpha-d-b/2)^2+2bd+2b. \notag
+\end{align}
+Since $2k+b\le2m$, this proves the ceiling. At $e=\fl{m^2/4}$, the remainder $m^2-4e$ is at most one, forcing $b=0$. Since the $2m$ selected vertices now form pairs, $k=m$ and $H$ is triangle-free. Mantel's theorem including its equality case gives the balanced complete bipartite graph.
+
+\sub{Lemma 4 (near equality).} \emph{For $m=10,11,12$, respectively, $e\ge24,28,32$ forces all stars to be pairs.} For $k\le7$ we have $e\le21$. For $8\le k<m$ the following are upper bounds from the lesser of $\binom k2$ and \eqref{mixed}, maximizing $\alpha(k-\alpha)+\binom b2$ over $0\le b\le\min(k,2m-2k)$ and $0\le\alpha\le k-b$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$m$ & $k=8$ & $k=9$ & $k=10$ & $k=11$\\
+\midrule
+10 & 22 & 21 & &\\
+11 & 27 & 26 & 26 &\\
+12 & 28 & 33 & 31 & 31\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exceptional 33 requires attention. At $k=9$, $m=12$, attaining even 32 requires $b=6$ and $\alpha=3$. At most one of the 18 cross edges and 15 edges among larger stars can be absent. Some pair sees all six larger stars. Its two marks colour them with two colours, and every edge between them must join opposite colours by the triangle restriction. But $K_6$ minus at most one edge contains a triangle. Thus only pairs survive.
+
+\newpage
+\heading{2\quad What a rectangle forces}
+If a triangle-free $H$ on $m$ pairs is nonbipartite, a shortest odd cycle has length $h\ge5$ and no chord. Each outside vertex has at most $\fl{h/2}$ neighbours on it. Mantel's bound on the remaining vertices gives
+\[
+ e\le h+(m-h)\fl{h/2}+\fl{(m-h)^2/4}.
+\]
+For $m=10,11,12$ the maxima over odd $5\le h\le m$ are $21,26,31$, respectively. Thus $H$ is bipartite in every case of interest.
+
+Represent the parts by rows and columns. Label the two vertices of each pair 0 and 1 independently. Each edge occupies one cell. An empty cell is a \emph{hole}. Four occupied cells on two rows and two columns form a \emph{rectangle}. An occupied cell carries the marks $(x,y)$ of its link, first at the row, then at the column. A \emph{switch} at a corner of a rectangle means that the two links there use different vertices of the pair. Every occupied rectangle has at least two switches, since its lifted cycle has length at most twelve plus their number.
+
+At equality in \eqref{order} every link has two private outside endpoints, so it forms a three-edge path between its marks. The rectangle rule is then sufficient. A cycle projects to a nonempty closed trail of distinct links in the simple bipartite graph $H$. Its length in links is even and at least four. Four links give a rectangle, and six already contribute eighteen edges. Figure~1 on page~\pageref{example} gives an example.
+
+\sub{Lemma 5 (agreement bound).} \emph{Any two rows agree in their $y$ labels in at most two common columns.} Among three agreements, two columns would use the same $x$ at the first row, leaving at most one switch. At two agreements the $x$ labels must switch on \emph{both} rows.
+
+Consequently $K_{5,5}$ is impossible. Five binary words of length five read across the rows using $y$ have pairwise distances at least three. Their ten distances sum to at least 30, and each column contributes at most $2\cdot3$. All distances would be three, whereas the sum of the three distances in any triple is even. This proves strictness of the ceiling for every $m\ge10$. Also $K_{4,7}$ is impossible. Each column gives at least two agreements among four rows, exceeding the total allowance of $2\binom42=12$ over seven columns.
+
+\sub{The first two strict bounds.} At $m=10$ the only possibilities with $e\ge24$ are $K_{4,6}$ and $K_{5,5}$ with one hole. At $m=11$, since $K_{4,7}$ is forbidden, the only possibility with $e\ge28$ is $K_{5,6}$ with two holes. Fewer holes leave $K_{5,5}$, as do two in one column.
+
+Call a row with an unoccupied cell a \emph{short row}. Suppose the two holes lie in different rows and columns. The four columns of height five and two of height four give at least $4\cdot4+2\cdot2=20$ agreements. Thus each row pair agrees exactly twice. Among the three full rows there are six agreements, one per column. Each column singles out one row against the other two, and each full row is singled out twice.
+
+A short row agrees six times with full rows in its five cells. It joins the majority once and the singleton four times. The row singled out at the majority choice can then agree with it only in the other column singling out that row, a contradiction. Both holes lie in one row.
+
+\newpage
+\heading{3\quad Four holes at budget twenty-four}
+At $m=12$, the only possible part sizes for $e\ge32$ are $4+8$, $5+7$ and $6+6$. The first would require $K_{4,8}$. In the second there are at most three holes. With none we already have $K_{4,7}$. Deleting any column containing a hole must leave at least two holes by the preceding page. Thus there are exactly three, in different columns, and any two lie in one row. The four other rows give the forbidden $K_{4,7}$.
+
+In a six-by-six array there are at most four holes. Removing any row must leave at least two holes, so there are at least three in total. With just three holes they would be in three distinct rows, yet removing one of these rows would force the other two holes into the same row. So there are four. If two share a row, removing that row places the other two in one row as well. The same holds for columns. We may transpose the array.
+
+\sub{Lemma 6 (four disjoint holes are impossible).} Assume instead that four distinct rows and columns each miss one cell. Write $A,B$ for the two full rows. Let $T$ be the columns where their $y$ labels agree and $t=|T|\le2$. Each short row meets five columns. Outside $T$ it agrees with exactly one of $A,B$ at each cell, and can afford at most four agreements altogether. It must therefore meet $T$, so $t\in\{1,2\}$. At every cell in $T$ it must disagree with both full rows, since agreement there would cost two in addition to at least three outside $T$.
+
+Call a triple $(i,U,V)$ a repeat if $i$ is a short row, $U\in T$, $V\notin T$, and the two cells in row $i$ at $U,V$ exist and have equal $x$. For fixed $U,V$ at most one short row can give a repeat. Indeed two such rows agree at $U$ in $y$, and neither switches in $x$, leaving only one possible switch. There are at most $t(6-t)$ repeats.
+
+\begin{itemize}
+\item If a short row meets just one column in $T$, its other four cells agree twice with $A$ and twice with $B$. Each of these two pairs forces an $x$ switch on the short row. Thus exactly two of the four cells repeat the $x$ at its one column in $T$.
+\item If it meets two columns in $T$, another short row meets both as well, since only two holes at most lie in these columns. The two rows agree in $y$ at both, forcing an $x$ switch. Each of the remaining three cells repeats exactly one of the two $x$ labels.
+\end{itemize}
+
+For $t=1$ all four short rows meet the unique column in $T$, giving eight repeats against a limit of five. For $t=2$ at least two short rows meet both columns, giving at least $2\cdot3+2\cdot2=10$ repeats against a limit of eight. This proves the claim.
+
+\sub{Consequence.} There are four complete rows and two rows of length four, after transposition if necessary. In particular $e\le32$ and $n\le88$. We next identify all possible assignments of marks, including which four columns the short rows can use.
+
+\newpage
+\heading{4\quad The labels on four complete rows}
+All the surviving arrays have four full rows and either five or six columns. The remaining zero, one or two rows each have four entries. For now ignore those rows. With six columns every column splits the four $y$ labels two against two, since the total allowance of twelve agreements is tight. With five columns the six distances between the four binary words are at least three. At least two pairs have the same weight parity and hence distance at least four. The sum is at least twenty. Each column contributes at most four, so again every split is balanced.
+
+There are three ways to partition four rows into two pairs. Each type occurs at most twice by the agreement bound. Thus the multiplicities are $2,2,1$ or $2,2,2$. Call the types $P,Q,R$, with $P,Q$ doubled. Name each row by two bits $(u,v)$ according to its blocks in $P,Q$. The third split is by $u\oplus v$, where $\oplus$ denotes addition modulo two. By naming the endpoints at each column we can take the three $y$ functions to be $u,v,u\oplus v$ respectively.
+
+\sub{How the other endpoint is forced.} In two columns of the same type every row switches in $x$, since it agrees with its block partner in both columns. Now take two columns of different types $U,V$. For two rows paired by either of these types, exactly one column switches in $y$. At least one of the rows must switch in $x$. At least one of the two types is doubled. Replacing a column of a doubled type by its mate reverses both row switches. Hence exactly one of the two rows switches.
+
+The union of the two partitions is a four-cycle on the rows. The bit recording an $x$ switch must alternate around that cycle. It is therefore the bit of the third partition, up to complementation. Index the two columns of a doubled type by 0 and 1 and a singleton by 0. Flip the names of the two endpoints independently in each row to make $x=0$ throughout $P_0$. The full array now has the following form for constants $c_Q,c_R$.
+\[
+\begin{array}{c|ccc}
+ & P_p & Q_q & R_t\\ \hline
+ (u,v) & (p,u)& (u\oplus v\oplus q\oplus c_Q,v)&
+ (v\oplus t\oplus c_R,u\oplus v)
+\end{array}
+\]
+
+\sub{Which columns can another row meet?} Each short row meets four columns. In each it agrees with two full rows, so all four full rows must agree with it exactly twice. Regard the four selected blocks as edges on the four full rows, allowing repetitions. This loopless multigraph is 2-regular. Two disjoint doubled edges would require four columns of a single type, which is impossible. A four-cycle on four vertices omits one perfect matching of $K_4$ and is the union of the other two. Thus it uses both blocks from each of two types. Thus each short row uses two doubled types, choosing opposite blocks within each.
+
+Name the types used by the first short row $P,Q$. If a second uses a different pair of types, choose $P$ to be the shared one. Within $P$ and $Q$ give each column the index equal to the first short row's $y$ there. These choices precede the normalization of $x$ above.
+
+\sub{Example.} The type $P$ pairs $00$ with $01$ and $10$ with $11$. The type $Q$ pairs $00$ with $10$ and $01$ with $11$. A bit alternating along these edges has one value at $00,11$ and the other at $01,10$. This is precisely $u\oplus v$ up to a constant.
+
+\newpage
+\heading{5\quad The complete list}
+For the first short row, columns $P_p,Q_q$ have a common agreeing full row $(p,q)$. Both rows must switch in $x$. On the short row this forces constant opposite labels on $P$ and $Q$, say 0 and 1. On the full row it forces $c_Q=1$. If there is no short row we can obtain $c_Q=1$ by exchanging the two $Q$ columns.
+
+We may also set $c_R=0$. For doubled $R$ just exchange its two columns if needed. Even with singleton $R$ we can complement the coordinate $u$, interchange $P_0,P_1$, reverse the column labels in $P$ and $R$, and reverse the row labels on all four full rows. This preserves $c_Q$ and the indexing by the first short row and toggles $c_R$.
+
+If there is a second short row, the same common-agreement argument forces opposite constant $x$ labels on its two types. Choose 0 on $P$. On any shared type the two short rows have no $x$ switches between its two columns. Thus both $y$ labels of the second must be opposite to the first. This settles a second row using $P,Q$. If it uses $P,R$, let its $y$ at $R_t$ be $z$. The agreeing full row has $u=1\oplus p$ and $v=u\oplus z$. Its $x$ labels $p$ and $v\oplus t$ must differ, so $z=t$.
+
+\sub{Construction.} The table gives $(x,y)$ for each occupied cell. Take all four full rows and the indicated columns and extra rows below. Make a separate edge for each row and column. Join the marked endpoints in each occupied cell by a path of length three using two fresh interior vertices.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{l|ccc}
+ &P_p& Q_q& R_t\\ \hline
+ \text{Full }(u,v)&(p,u)&(1\oplus u\oplus v\oplus q,v)&(v\oplus t,u\oplus v)\\
+ E_1&(0,p)&(1,q)&-\\
+ E_2&(0,1\oplus p)&(1,1\oplus q)&-\\
+ E_3&(0,1\oplus p)&-&(1,t)
+\end{array}
+\]
+Start with $P_0,P_1,Q_0,Q_1,R_0$ and no extra row for order 58. Add either $R_1$ or $E_1$ for 68, and both for 78. With both present add either $E_2$ or $E_3$ for 88.
+
+\sub{Checking the rectangles.} Two full rows in columns of one type both switch. In different types at least one column switches, and if just one does, the third partition separates the rows, giving one row switch. For one short and one full row within a type the full row switches and exactly one column switches. Across types the short row switches. If neither column switches, substituting the agreeing full row in the table gives opposite $x$ labels there too. For two short rows, two columns of a shared type both switch, while across types both rows switch. The latter case occurs only for $E_1,E_2$, since $E_1,E_3$ share only type $P$.
+
+Each full row uses both marks in each of $P,Q$, and each short row uses each mark twice. Every column splits the full rows evenly. Thus each selected vertex has at least two incident paths, while every other vertex has degree two. The pair endpoints totally dominate. The arrays are connected and the rectangle check gives girth at least fourteen. This proves attainment for the four budgets in the theorem.
+
+\sub{Deletion.} Delete a pair together with the interiors of its incident paths. At order 88 deleting the last extra row leaves the unique graph at 78. There, deleting $E_1$ or $R_1$ yields the two different graphs at 68. Deleting both yields the graph at 58. Each of these deletions removes two selected vertices and eight interior vertices.
+
+\newpage
+\heading{Reading the construction}\label{example}
+\sub{Figure 1.} In these two rectangles, the four corners are pairs of selected vertices. The thin segments are paths of length three. Each white dot is an interior vertex. A blue segment is an edge within a pair that the cycle must traverse. Unused partners are omitted.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\newcommand{\ringnode}[2]{\put(#1,#2){\color{white}\circle*{5}}\put(#1,#2){\circle{5}}}
+\newcommand{\outlinecycle}{
+\linethickness{0.8pt}
+\put(14,14){\line(0,1){60}}\put(122,14){\line(0,1){60}}
+\put(28,74){\line(1,0){94}}
+\ringnode{14}{34}\ringnode{14}{54}\ringnode{122}{34}\ringnode{122}{54}
+\ringnode{59}{74}\ringnode{91}{74}
+\put(14,74){\circle*{6}}\put(28,74){\circle*{6}}\put(122,74){\circle*{6}}
+\put(14,14){\circle*{6}}\put(122,14){\circle*{6}}
+{\color{sea}\linethickness{2.8pt}\put(14,74){\line(1,0){14}}}
+\put(4,82){$X$}\put(119,82){$R$}\put(4,0){$L$}\put(119,0){$Y$}}
+\begin{tabular}{cc}
+\begin{picture}(140,94)\outlinecycle
+\put(14,14){\line(1,0){108}}\ringnode{50}{14}\ringnode{86}{14}
+\end{picture}
+&\begin{picture}(140,94)\outlinecycle
+\put(14,14){\line(1,0){94}}\ringnode{45}{14}\ringnode{77}{14}
+\put(108,14){\circle*{6}}{\color{sea}\linethickness{2.8pt}\put(108,14){\line(1,0){14}}}
+\end{picture}\\[4pt]
+$\begin{array}{c|cc}&L&R\\ \hline X&00&10\\Y&00&00\end{array}$&
+$\begin{array}{c|cc}&L&R\\ \hline X&00&10\\Y&00&\color{sea}10\end{array}$\\[5pt]
+$12+1=13$ edges & $12+2=14$ edges
+\end{tabular}
+\end{center}
+Read the first digit across a row and the second down a column. On the left only $X$ switches. Moving the end of one path to the other member of $Y$ adds the missing step.
+
+\sub{Figure 2.} Here are the two arrays at order 88. Every occupied cell represents a path. Blue marks show the extra rows. A dot means that no path is present.
+\begin{center}
+\newcommand{\core}{&P_0&P_1&Q_0&Q_1&R_0&R_1\\\hline
+00&00&10&10&00&00&10\\
+01&00&10&01&11&11&01\\
+10&01&11&00&10&01&11\\
+11&01&11&11&01&10&00\\\hline
+\color{sea}E_1&00&01&10&11&\cdot&\cdot\\}
+\setlength{\arraycolsep}{3.4pt}
+$\begin{array}{c|cc|cc|cc}\core
+\color{sea}E_2&01&00&11&10&\cdot&\cdot
+\end{array}\qquad
+\begin{array}{c|cc|cc|cc}\core
+\color{sea}E_3&01&00&\cdot&\cdot&10&11
+\end{array}$
+\end{center}
+Erase the bottom row in either array. The remaining array has 28 paths and eleven pairs, giving $2\cdot28+2\cdot11=78$ vertices. Now erase either $E_1$ or $R_1$ to obtain the two arrays at order 68. Erasing both leaves the common four-by-five array at order 58.
+
+\href{https://bunsen.science/mathematics/girth-fourteen/explore/}{Explore every rectangle in the interactive edition.}
+
+\newpage
+\heading{6\quad Rigidity and the matching problem}
+\sub{Why the classification is unmarked.} Take any graph at one of the four maxima and enlarge any qualifying set to size $2m$. Equality in \eqref{order} forces every endpoint of every link to be a distinct outside vertex. The induced graph on the selected vertices consists of the pair edges alone. Omitting even one vertex of $S$ leaves its partner without a selected neighbour, whether or not that partner is retained. Thus the original set already had size $2m$.
+
+By the classification, in every realization the selected set is exactly the set of vertices of degree greater than two. This proves uniqueness of the set. An isomorphism must preserve its pairing and hence the quotient. The two quotients at order 68 have different part sizes. At order 88 they have different degree sequences, since the missing edges meet four vertices in one case and six in the other. The classes in the table are therefore distinct.
+
+\sub{Smaller budgets.} For $4\le m\le8$ take the first $\fl{m/2}$ rows in the order $00,11,01,10$ and the first $\lceil m/2\rceil$ columns in the order $P_0,P_1,Q_0,Q_1$. Each row uses both marks because the $P$ columns are present, and rows $00,11$ use both marks in every column. The resulting graph is connected, has minimum degree at least two and inherits the rectangle property. This proves the remaining lower bounds and completes the proof. \hfill$\square$
+
+\sub{Matching correspondence.}\label{matching} Let $F$ be a simple connected graph of order $2m$, minimum degree at least two and girth at least six, with a distinguished perfect matching $M$ that has no alternating six-cycle. Such a cycle would alternate between edges of $M$ and edges outside it. Replace each nonmatching edge by a path of length three with fresh interior vertices. A cycle of length $h$ with $j$ matching edges becomes one of length $3h-2j$. Since $j\le\fl{h/2}$, the only obstruction at girth six or higher is an alternating six-cycle. The expanded graph has twice as many vertices as the original has edges, with the matching endpoints totally dominating. Conversely, suppress the interiors of the paths in any classified graph. The suppressed graph is simple because its quotient is simple. Its minimum degree is at least two. An alternating six-cycle would expand to twelve edges. A cycle of length at most four would expand to length at most twelve. A five-cycle using a matching edge would expand to length at most thirteen, and one using none would project to an odd closed walk in a bipartite quotient. Consequently $2|E(F)|\le B_{14}(2m)$, and each extremal construction yields equality on compression. The degree characterization recovers the matching from the expanded graph. Compression and expansion are therefore inverse on isomorphism classes with distinguished matching at the maximum.
+
+\sub{What changes beyond 24?} The proof uses two distinct facts near equality. The forest consists of pairs and the quotient is bipartite. For larger budgets the rectangle rule still forbids a complete five-by-five array on pairs, but this alone does not force either fact. A natural next question is whether every extremizer at budget 26 still has a minimum total dominating set inducing a matching.
+
+\sub{Formal scope.} The supplement includes a Lean 4 proof of Lemma 5 for complete arrays and of the two obstructions $K_{5,5}$ and $K_{4,7}$. The formal hypothesis is the rectangle rule. The passage from graphs to that rule, the arguments for incomplete arrays, and the classification are proved here in ordinary mathematical prose.
+
+\newpage
+\heading{7\quad Earlier work and verification}\label{sources}
+\sub{Related reductions.} Song~\cite{song} uses stars for ordinary domination. Zhu and Wang~\cite{zhu} use a quotient on paired vertices for a different question about total domination and centre distances. At girth fourteen we need a restriction on triangles with large stars and a two-switch condition on rectangles. Henning and Yeo~\cite{hy} address a related question by giving upper bounds on the number of vertices needed for total domination. Here a bound on order instead gives a necessary lower bound on that number.
+
+\sub{Catalogue comparison.} Afzaly's thesis~\cite{cat} credits Yang et al.~\cite{yang} with earlier extremal counts for graphs without cycles of lengths three, four or five. We compare our examples with the public data~\cite{cat}.
+
+At orders 18, 20 and 22 the edge maxima in Corollary 2 coincide with the classical girth-six maxima. The 58-vertex graph compresses to the listed 18-vertex graph. Both graphs at order 68 compress to the same 20-vertex graph. Its seven qualifying perfect matchings form two orbits under automorphisms. At 78 the compression is the first of the two listed 22-vertex graphs.
+
+At order 24 none of the 963 perfect matchings of the listed 45-edge graph avoids alternating six-cycles. At order 88 the two compressions have 44 edges each. The one using $E_3$ becomes the catalogue's 45-edge graph on adding the edge between endpoints labelled 1 in $E_1$ and $E_3$. This introduces an alternating six-cycle for the displayed matching. The one using $E_2$ has diameter four, so adding any edge creates a cycle of length at most five. These catalogue and distance checks are computational observations separate from the proof.
+
+\sub{Reproducibility.} The \href{https://bunsen.science/mathematics/girth-fourteen/verification.zip}{supplement} constructs all six graphs, tests their girth and domination properties and enumerates the feasible assignments of marks at the stated equality counts. It includes the catalogue mappings and instructions for checking the original files. The general upper bound rests on the proof.
+
+\sub{Contributions and review.} Bunsen's automated search identified the order 78 and its witness under a supplied reduction and search rule. It stopped at budget 24 with an upper bound of 90. OpenAI Codex developed the direct classification and the order 88 result, ran additional computations and prepared the manuscript. Separate Gemini Neon and Helium sessions examined the proof. This preprint has not undergone independent human peer review. Historical priority remains open.
+
+\href{https://bunsen.science/mathematics/girth-fourteen/}{Bunsen Mathematics, Research note 1, version 1}\quad
+\href{https://github.com/dnncha/bunsen-mathematics/issues}{Corrections and earlier references}
+
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize\sffamily\color{sea}Selected sources}
+\vspace{-9pt}\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{song} Y. Song. \href{https://arxiv.org/abs/1512.06338}{Lower bounds for the domination numbers of connected graphs without short cycles}. arXiv:1512.06338.
+\bibitem{zhu} Q. Zhu and J. Wang. \href{https://hexagonmath.org/pdf/2611.01277v1}{Sharp bounds on total domination and mean center distance in four-cycle-free graphs}. Hexagon 2611.01277v1, \S4, Lemma 4.
+\bibitem{cat} S. N. Afzaly and B. D. McKay. \href{https://users.cecs.anu.edu.au/~bdm/data/extremal.html}{Extremal graph catalogue}, files \texttt{c345\_n18e29.s6}, \texttt{c345\_n20e34.s6}, \texttt{c345\_n22e39.s6} and \texttt{c345\_n24e45.s6}. See also S. N. Afzaly, \href{https://openresearch-repository.anu.edu.au/bitstream/1885/107385/1/Afzaly\%20Thesis\%202016.pdf}{Generation of graph classes with efficient isomorph rejection}, ANU thesis, 2016, \S3.3.4 and Appendix A.3.
+\bibitem{hy} M. A. Henning and A. Yeo. \href{https://doi.org/10.1007/s00373-008-0797-5}{Total domination in graphs with given girth}. Graphs and Combinatorics, 2008.
+\bibitem{yang} Y. Yang, X. Lin, G. Dong and Y. Zhao. Extremal graphs without three-cycles, four-cycles or five-cycles. Utilitas Mathematica 66 (2004), 249--265. Cited via Afzaly~\cite{cat}.
+\end{thebibliography}
+\endgroup
+\end{document}
