@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: "Bunsen Mathematics, The first failure of pairing at girth fourteen"
+  authors: ["Bunsen Mathematics"]
+  license: "NOASSERTION"
+  description: "Exact orders for odd budgets 9 through 25 and budget 26, a counterexample to pairing, and a sharp bound for distinguished matchings."
+sources:
+  - title: "The first failure of pairing at girth fourteen"
+    type: article
+    relationship: formalizes
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+review:
+  status: "self-assessed"
+  notes: "Separate AI reviews are recorded in ../README.md. No human review is claimed."
+status:
+  scope: "Theorem 1, the explicit examples and parts of the equality argument in Theorem 2, the paired domination calculation, and Corollary 3. Theorem 2 uses a written classification. The computational census is outside Lean."
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: GirthFourteen.earlierMaxima
+      file: Earlier.lean
+    - declaration: GirthFourteen.earlierPairing
+      file: Earlier.lean
+    - declaration: GirthFourteen.pairedWitnesses
+      file: Concrete.lean
+    - declaration: GirthFourteen.compressionExample
+      file: Concrete.lean
+    - declaration: GirthFourteen.oddRange
+      file: Maxima.lean
+    - declaration: GirthFourteen.maximum25
+      file: Maxima.lean
+    - declaration: GirthFourteen.maximum26
+      file: Maxima.lean
+    - declaration: GirthFourteen.counterexample
+      file: Maxima.lean
+    - declaration: GirthFourteen.saturation
+      file: Saturation.lean
+    - declaration: GirthFourteen.structures
+      file: Geometry.lean
+    - declaration: GirthFourteen.exactCycle
+      file: Geometry.lean
+    - declaration: GirthFourteen.distinctQuotients
+      file: Geometry.lean
+    - declaration: GirthFourteen.distinctGraphs
+      file: Geometry.lean
+    - declaration: GirthFourteen.pairedNumber28
+      file: Pairing.lean
+    - declaration: GirthFourteen.corollary3
+      file: Matching.lean
+alignment:
+  source: "../paper.tex"
+  explanations: "README.md"
+  coverage: "partial"

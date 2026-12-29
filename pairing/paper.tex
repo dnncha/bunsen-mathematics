@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,lmodern,hyperref}
+\definecolor{sea}{HTML}{174974}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Bunsen Mathematics},pdftitle={The first failure of pairing at girth fourteen}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Bunsen Mathematics}
+\fancyhead[R]{\small Research Note 2, v1.0 \quad 29 December 2026}
+\fancyfoot[L]{\small The first failure of pairing at girth fourteen}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+\newcommand{\head}[1]{{\Large\bfseries\color{sea}#1\par}\smallskip}
+\newcommand{\lead}[1]{\par\textbf{#1}\enspace}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\B}{B_{14}}
+\begin{document}
+\thispagestyle{plain}
+{\centering\LARGE\bfseries The first failure of pairing at girth fourteen\par}
+{\centering Bunsen Mathematics \quad Research Note 2, v1.0 \quad 29 December 2026\par}
+\lead{Abstract.} A graph on 98 vertices can have minimum degree two, girth fourteen and a unique minimum total dominating set of size 26 inducing ten edges and two three-vertex paths. We prove that 98 is best possible and that this is the only extremal graph at this budget without a minimum set inducing a matching. Its paired domination number is 28. We also determine every odd budget from 9 to 25, with unique extremizers at 23 and 25. A separate computer enumeration gives all 14 extremizers at 26 and counts the isomorphism classes at every budget from 8 to 26.
+
+\lead{Question.} A total dominating set gives every vertex a neighbour in the set, including each member of the set. Write $\B(r)$ for the maximum order of a finite simple connected graph of minimum degree at least two and girth at least fourteen admitting such a set of size at most $r$. In [1] every extremizer at even budgets 8 through 24 has a minimum set consisting of disjoint pairs. Does this continue at 26?
+
+\lead{Theorem 1.} For $4\le m\le11$,
+\[
+ \B(2m+1)=2m+1+2\fl{m^2/4}.
+ \qquad \B(25)=93,\quad \B(26)=98.
+\]
+The earlier even values are from [1]. The proofs through Section 6 require no computer enumeration.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$m$ &4&5&6&7&8&9&10&11&12&13\\
+\midrule
+$\B(2m)$&16&22&30&38&48&58&68&78&88&98\\
+$\B(2m+1)$&17&23&31&39&49&59&71&83&93&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Theorem 2.} At 23 and 25 the extremizer is unique up to isomorphism. At 26 exactly one extremizer has a qualifying set whose induced graph is not a matching. In these three graphs the qualifying set is unique and induces, respectively,
+\[
+ 10K_2+P_3,\qquad 11K_2+P_3,\qquad 10K_2+2P_3,
+\]
+where $+$ denotes disjoint union. The mixed graph has paired domination number 28. At 26 one extremizer with thirteen pairs has a bipartite quotient and another has a nonbipartite quotient.
+
+\lead{How the exception arises.} Start with four rows and six columns, each representing an edge. A filled cell joins specified endpoints by a path of length three. A further pair row can reach at most four columns. Each cell spends two agreements with the original rows, out of eight available. A row representing a three-vertex path can reach all six by assigning two columns to each vertex. Two path rows and three pair rows each spend six vertices and add twelve links. Sections 2--4 show why thirteen pairs cannot do better and why the two paths give the only exception to pairing.
+
+\newpage
+\head{1\quad Counting links between stars}
+Suppose $n>r$ and enlarge a total dominating set to $r$ vertices $S$. Every member has a neighbour in the original set, so $G[S]$ has no isolated vertices. Following [1], take an inclusion-minimal edge cover of $G[S]$. It consists of stars, since an edge with both ends of degree at least two could be deleted. Call a two-vertex star a pair. Attach every outside vertex to a chosen neighbour in $S$. The remaining edges are links. The trees have diameter at most four, so a link within one tree or two links between the same trees give a cycle of length at most ten. Contracting the trees gives a simple graph $H$ with $k$ vertices and $e$ edges.
+
+Each outside vertex needs a link by minimum degree. Hence $n\le r+2e$, with equality only if every link joins two outside vertices and each outside vertex lies on exactly one link. In this case only the star edges and three-edge paths with private interiors remain. In particular $G[S]$ is precisely the star forest. Mark each link end by the selected vertex there or the chosen neighbour of the outside vertex there. An $h$-cycle in $H$ lifts through distinct trees to a cycle of length at most $3h$ plus the sum of mark distances within the stars. A triangle requires sum at least five. Thus it needs at least two larger stars. With a pair, the distances must be $1,2,2$.
+
+\lead{The bound.} Let $b$ count larger stars and $a$ be the independence number on the pairs. The pair neighbours of any vertex form an independent set, since a triangle cannot contain two pairs. Counting pair neighbours from outside a maximum independent set of pairs counts every edge meeting a pair at least once. Thus
+\[
+ e\le\min\{\tbinom k2,\ a(k-a)+\tbinom b2\},\qquad
+ 0\le a\le k-b,\qquad 2k+b\le r.
+\]
+For $k<\fl{r/2}$ the table lists every $(k,b)$ reaching the target $e=(\B(r)-r)/2$ proposed on page 1. Here $b=0$ would force $r=2k$. To reproduce the table take $\binom{k}{2}$ at least the target, run $1\le b\le\min(k,r-2k)$ and set $a=\min(k-b,\fl{k/2})$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$r$ & $(k,b)$ with upper bound in brackets\\
+\midrule
+9, 17 & none\\
+11, 13, 15 & $(4,3)[6],\ (5,3)[9],\ (6,3)[12]$ respectively\\
+19, 21, 23 & $(7,5)[20],\ (8,5)[25],\ (9,5)[30]$ respectively\\
+25 & $(9,7)[35],\ (10,5)[35]$\\
+26 & $(9,8)[36],\ (10,6)[39],\ (11,4)[36],\ (12,1)[36],\ (12,2)[37]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Except for $(12,1)$, the larger stars shown are all $P_3$'s. Four such stars cannot form a clique. The four triangles need total distance at least twenty, but three marks on each path contribute at most four over their three pairwise distances. Also the larger neighbours of any pair induce a bipartite graph, coloured by the two marks at the pair. For $b=3$ equality forces $a=k-3$ and all pair--path edges together with a triangle on the paths, impossible by the colouring. For $b=4,5,7,8$ the larger stars would contain a clique of four, even allowing the one missing edge at 25. For $b=6$ at most twelve edges lie among the paths by Tur\'an's theorem. If $a\le3$, then $e\le3\cdot7+12=33$. Hence $a=4$ and the pairs are independent. Reaching 36 requires all 24 pair--path edges. The colouring then limits the paths to nine edges, a contradiction. Only $k=12$ remains from the table.
+
+\newpage
+\head{2\quad The last three edge bounds}
+With at most one larger star $H$ is triangle-free. This gives the odd bounds through 23 by Mantel's theorem. On twelve vertices a triangle-free graph with at least 34 edges is bipartite. Indeed a shortest odd cycle has length $h\ge5$, is chordless, and each other vertex has at most $\fl{h/2}$ neighbours on it. For $N$ vertices we obtain
+\[
+ e\le h+(N-h)\fl{h/2}+\fl{(N-h)^2/4}.
+\]
+At $N=12,13$ the respective maxima are 31 and 37.
+
+\lead{Agreements.} In a bipartite subgraph on pairs write the two marks of a cell as $(x,y)$, at row and column. Each filled rectangle requires two or more changes of mark around its four corners. Two rows agree in $y$ at most twice, since three agreements repeat an $x$ on the first row. Two agreements force both rows to change $x$. This excludes $K_{3,7}$ by counting at least one agreement per column. It excludes $K_{5,5}$ since the ten distances between five binary words of length five must each be at least three, with sum at most $5\cdot6$. Three words cannot have all distances odd. In $K_{4,5}$ no row can be constant in $x$, since the three pairs involving it would allow at most three agreements and the rest six, below the required ten.
+
+\lead{Budget 25.} At $k=12$ there is one $P_3$. With at least 34 links the sides have sizes $5,7$ or $6,6$. In the first case deleting the path leaves $K_{4,7}$ or $K_{5,6}$ missing at most one edge, containing a forbidden subgraph. In the second the five pair rows against six columns need at least two holes to avoid $K_{5,5}$. Thus $e\le34$. At equality the two holes lie in one row, leaving four full rows and a full path row.
+
+Here is the argument from [1, p.\ 3]. Holes in one column leave $K_{5,5}$. If in separate rows and columns, four columns of height five and two of height four cost at least twenty agreements, so each row pair agrees twice. The three full rows contribute six agreements, exactly one per column. Each full row is the singleton twice. Each short row agrees six times with full rows in five cells, joining the majority once. The full row singled out there can agree with it at most once, in the other column singling out that row if present, a contradiction.
+
+\lead{Budget 26 with twelve stars.} Remove the possible edge between two larger stars. At least 35 edges must remain in a triangle-free graph. A full $5$ by $7$ would require a removed edge within one side, so it contains $K_{3,7}$ or $K_{5,5}$ on pairs. In a $6$ by $6$ with at most one hole, a single larger star leaves $K_{5,5}$ on pairs. With larger stars on opposite sides, the only possible hole is their removed edge, again leaving $K_{5,5}$ on pairs.
+
+Place both paths on the row side. If adjacent in the original quotient, they share at least five columns. Each must use a constant leaf there by the triangle distances $1,2,2$. On five shared columns, either path together with at least three full pair rows contradicts the constant-row test above, which uses only the distances between marks. Thus $e\le36$ and equality requires a full $6$ by $6$ with two path rows.
+
+\newpage
+\head{3\quad Thirteen pairs and the six columns}
+\lead{Budget 26 with thirteen pairs.} In a bipartite quotient with at least 37 edges the sides are $5,8$ or $6,7$. A full column on five or six rows costs at least four or six agreements respectively. Each missing cell lowers this minimum by at most two in either case. More precisely, for $d$ entries the minimum is $\fl{(d-1)^2/4}$. In the first case at least $8\cdot4-3\cdot2=26$ exceed the allowance of twenty. In the second case $7\cdot6-5\cdot2=32$ exceed thirty.
+
+If nonbipartite with at least 37 edges, equality in the odd-cycle bound requires a pentagon and a disjoint $K_{4,4}$ with every outside vertex seeing two nonconsecutive pentagon vertices. The unions of pentagon neighbours on the two sides are disjoint, since triangles are forbidden, so one side uses a fixed pair. The other side has just two possible pairs, sharing a vertex. Adjoin that common vertex to the fixed side and the fixed pair to the other. This gives a forbidden $K_{5,6}$. The upper bounds are proved.
+
+\lead{The full rows.} We now classify the path cases. At 23 equality forces $K_{5,6}$, with the path on the smaller side since $K_{5,5}$ is forbidden. At 23, 25 and 26 we therefore have four full pair rows against six pair columns. The twelve allowed agreements are all used. Each column partitions the four rows into two pairs, each partition occurring twice. Name the types $P,Q,R$ and the rows $(u,v)$ so the column marks are $u,v,u\oplus v$ respectively, with $\oplus$ addition modulo two. Orient each column pair independently to use those bits in both columns of its type.
+
+Within each type the row marks reverse between its two columns. Between different types, a pair of rows grouped together by either type needs at least one row change. Exchanging a column with its mate complements both changes, so exactly one occurs. The change bit thus alternates around the four-cycle formed by the two partitions. It equals the third partition bit up to complementation. Setting the row marks at $P_0$ to zero gives the normal form of [1, p.\ 5] with bits $c,d$,
+\[
+\begin{array}{c|ccc}
+ &P_p& Q_q& R_t\\ \hline
+ (u,v)&(p,u)&(c\oplus u\oplus v\oplus q,v)&(d\oplus v\oplus t,u\oplus v).
+\end{array}
+\]
+
+\lead{The path rule.} A full path row must use distinct vertices on columns of different types. There is a full pair row agreeing with it at both columns, and that row alone cannot supply distance two. Three nonempty disjoint sets of vertices on a three-vertex path must be singletons. Thus each type uses a single vertex of the path. Within each type the two column marks on the path row must be opposite, since otherwise a full row agreeing twice leaves distance at most one.
+
+\newpage
+\head{4\quad Why the path cases are unique}
+Name the centre type of the first path $Q$. Index the columns within each type by the column marks on this path. Only now set the full row marks at $P_0$ to zero. At $P_p,Q_q$ the agreeing full row is $(p,q)$, so its row marks must differ, forcing $c=1$. At $Q_q,R_t$ the agreeing row is $(q\oplus t,q)$, forcing $d=0$. At $P_p,R_t$ the agreeing row has equal row marks, but the leaves already supply distance two.
+
+A second path must have opposite column marks throughout. Indeed, within a type neither path changes its own vertex, so both columns must change. The full row agreeing with this second path at $P_p,R_t$ has $u=1\oplus p$ and $v=p\oplus t$. Its row marks coincide. Thus the second path also has leaves at $P,R$ and centre at $Q$. On each path name the $P$ leaf 0 and the $R$ leaf 2.
+
+At 25 the extra pair row meets four columns. It agrees twice with each full row, since each cell contributes two agreements. Its four chosen two-element blocks therefore form a loopless 2-regular multigraph on the full rows. Two doubled disjoint edges would need four columns of one type. Hence it is a four-cycle, using both blocks of each of two types. Between types, both the pair row and the full row agreeing at both columns must switch, since each has diameter one. Hence the pair row uses a constant row mark within each type. Neither it nor the path changes vertex within a type, so both column marks must differ from the path's. It cannot use $P,R$ together by the same equal-mark calculation as for the second path. We may name its leaf type $P$ at the outset, since the argument excluding the two leaves works for either naming. Orient the pair with 0 on $P$ and 1 on $Q$.
+
+\lead{The complete path constructions.} Here $0,1,2$ on a path denote successive vertices. A dash omits the cell. Use both indices 0 and 1 for each type.
+\[
+\begin{array}{c|ccc}
+ &P_p& Q_q& R_t\\ \hline
+ (u,v)&(p,u)&(1\oplus u\oplus v\oplus q,v)&(v\oplus t,u\oplus v)\\
+ T_i &(0,p\oplus i)&(1,q\oplus i)&(2,t\oplus i)\\
+ D &(0,1\oplus p)&(1,1\oplus q)&-
+\end{array}
+\]
+Take all four full rows and $T_0$ at 23. Add $D$ at 25 or $T_1$ at 26. Use a fresh three-edge path for each cell. For example, $T_0$ joins its middle vertex to endpoint 0 of $Q_0$ and endpoint 1 of $Q_1$. Its leaves each receive two paths as well.
+
+\lead{Verification.} Full rows obey the rectangle rule by the alternating bits in Section 3. Against a full row within a type we get one row change and one column change. Across types a distance of one needs another change only when both columns agree, as checked above for the paths. For $D$ at $P_p,Q_q$ the agreeing row $(1\oplus p,1\oplus q)$ uses $p,1\oplus p$. Between extra rows both columns change. A cycle projects to a nonempty closed trail of distinct links, hence uses at least four. Four give a rectangle of length at least fourteen after lifting, and five paths alone have length fifteen. The rectangle on $00,01$ and $P_0,P_1$ changes only at the two rows, giving length exactly fourteen. The arrays are connected. Every selected vertex meets at least two paths.
+
+\newpage
+\head{5\quad Pair constructions and consequences}
+\lead{Smaller odd budgets.} At 21 delete column $R_1$ from the construction at 23. Both leaves of $T_0$ retain a link. For $4\le m\le9$ retain only the first $\fl{m/2}$ full rows in order $00,11,01,10$ and the first $\lceil m/2\rceil$ columns in order $P_0,P_1,Q_0,Q_1,R_0$. Replace the edge of row $00$ by a path on three vertices, retaining the old endpoints as leaves. This does not shorten cycles. The $P$ columns use both marks in every row. Rows $00,11$ use both marks in each $P,Q$ column. When $R_0$ occurs, rows $00,01$ use both its marks. The centre has degree two and the selected vertices totally dominate. All these quotients are complete bipartite, hence connected.
+
+\lead{Thirteen pairs.} Use the four full rows, all six columns and these three pair rows.
+\[
+\begin{array}{c|ccc}
+ &P_p& Q_q& R_t\\ \hline
+ E &(0,p)&(1,q)&-\\
+ F &(0,1\oplus p)&-&(1,t)\\
+ L &-&(0,1\oplus q)&(1,1\oplus t)
+\end{array}
+\]
+Two extra rows have opposite column marks on their common type. Against a full row the within-type test is unchanged. Across types the full rows agreeing twice are respectively $(p,q)$, $(1\oplus p,1\oplus p\oplus t)$ and $(q\oplus t,1\oplus q)$. In each the row marks differ. There are $24+12=36$ links and order $26+72=98$.
+
+For a nonbipartite quotient start instead with the four full rows, $E,D$ and six columns. Add a pair $Z$ linked to $E,D,R_0,R_1$ using marks $0,1,0,1$ at $Z$ and 0 at each other end. This gives $32+4=36$ links and order 98, with two links on each end of $Z$. Its neighbours form an independent set. A four-cycle through $Z$ uses either $E,D$ or $R_0,R_1$ since opposite sides have no common neighbour in the old quotient. It changes at $Z$ and at the common neighbour. Indeed $E,D$ have opposite column marks throughout their overlap, and each full row changes marks between $R_0,R_1$. The earlier trail argument applies, and $Z,E,P_0,00,R_0,Z$ is a pentagon in the quotient.
+
+\lead{Recognizing the set.} In the constructions at 23, 25 and 26, omitting a selected vertex forces the far interior vertex on each of at least two incident paths to dominate the nearer interior vertex. These forced vertices are distinct even when both ends are omitted. Hence every other total dominating set is larger. Any smaller qualifying set enlarged at the start would contradict this uniqueness. At 26 a nonmatching set must come from fewer than thirteen stars, since equality leaves no extra edge inside $S$. An isomorphism preserves the unique set and its components, hence the quotient, so the two paired examples are inequivalent. Section 7 counts the paired examples separately.
+
+A paired dominating set induces a graph with a perfect matching [2]. In the mixed example at 26 such a set must have even size greater than 26. Add one outside neighbour of a leaf of each $P_3$. Match each new vertex to its leaf and each centre to the remaining leaf. This proves the claimed value 28 and completes both theorems.\hfill$\square$
+
+\newpage
+\head{6\quad An extremal matching problem}
+\lead{Corollary 3.} Among connected simple graphs on 26 vertices of minimum degree at least two and girth at least six with a distinguished perfect matching admitting no alternating six-cycle, the maximum number of edges is 49.
+
+\lead{Proof.} Replace each edge outside the matching by a three-edge path. A cycle of length $h$ with $j$ matching edges becomes one of length $3h-2j$, where $j\le\fl{h/2}$. The only obstruction is an alternating six-cycle. The matching endpoints totally dominate the new graph, whose order is twice the original edge count. Thus the bound is $98/2$.
+
+For attainment shorten the 36 three-edge paths in the bipartite quotient example of Section 5 to edges. The quotient is simple, so the compressed graph is simple. Its minimum degree is at least two. A cycle of length at most four, a five-cycle using a matching edge or an alternating six-cycle would expand to fewer than fourteen edges. A five-cycle avoiding the matching would project to an odd closed walk in a bipartite graph. This proves attainment.\hfill$\square$
+
+\lead{Scope.} This extends the matching argument of [1, p.\ 8]. The new obstruction at 26 is the possibility of two full path rows. The fact that paired and total domination numbers can differ is classical [2]. The result here concerns the unique exception among graphs maximizing order under a girth constraint.
+
+
+\lead{Why the converse requires care.} A quotient pentagon whose two marks agree at every vertex gives a five-cycle after compression. It lifts to a cycle of length fifteen. Thus the girth condition in the large graph does not automatically give girth six in the small one. Section 7 finds exactly five such exceptions among the thirteen paired graphs.
+
+\lead{Verification.} The Lean 4.16.0 supplement checks the sharp orders, the exceptional graph with its unique minimum set and paired domination number, three inequivalent examples at 26, and the 49-edge bound with attainment in the distinguished-pair representation. The reduction of arbitrary equality cases to the arrays of Theorem 2 and the isomorphism arguments there are written proofs. Sections 7 and 8 report separate finite computations outside Lean.
+
+\lead{Contributions.} Donncha O'Toole directed the Bunsen programme. OpenAI Codex developed the proofs, constructions, formalization, enumeration and manuscript. Separate Gemini Neon and Helium sessions examined an earlier draft of the mathematical arguments, before the enumeration. A further AI review examined the formal statements. No independent human peer review or historical priority is claimed.
+
+\newpage
+\head{7\quad All fourteen extremizers at 26}
+\lead{Computational result 4.} Up to ordinary graph isomorphism, exactly fourteen graphs attain order 98. Each has a unique minimum total dominating set. Thirteen sets consist of pairs and one is the exception in Theorem 2. Among the thirteen, two quotients are bipartite and eleven contain an odd cycle.
+
+\lead{Exhaustion.} By Sections 1--5 it suffices to classify the paired case. Its quotient is connected, simple and triangle-free with 13 vertices and 36 edges. Both ends of every pair must meet a link, so its minimum degree is at least two. Conversely assign a bit at each end of each quotient edge, indicating the endpoint of the pair to use. Require both bits at every vertex and at least two changes on every four-cycle. Expand the edges to three-edge paths as before. These conditions suffice by the closed-trail argument of Section 4.
+
+We used \texttt{geng -ctd2 13 36:36} from nauty 2.8.9 [3]. Of 113 quotients, 102 are bipartite. Only three admit marks. To reproduce the first count in each row, fix the bit on the first incidence at each vertex to zero. At each corner introduce the exclusive-or of the two bits there. For each of the four triples of corners require at least one change. Enumerate satisfying words, excluding each assignment after recording it. Canonically label the expanded graphs with all 98 vertices uncoloured.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quotient degrees & Words & Graphs & Girth six after compression\\
+\midrule
+$4^3\,6^{10}$ &48&1&1\\
+$5^6\,6^7$ &120&1&1\\
+$4^1\,5^4\,6^8$ &9792&11&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exponents denote multiplicities. Only the last quotient is nonbipartite. Every representative has at most one selected vertex of degree two. By Section 5 every omitted vertex costs at least one replacement and all but possibly one cost two. Omitting just that one low-degree vertex would leave its mate undominated, since its forced replacement is adjacent to a different pair. This proves uniqueness. Consequently quotient isomorphism is necessary for graph isomorphism.
+
+\lead{The matching problem.} Eight compressions have girth six. Their distinguished matchings cannot alternate on a six-cycle, which would lift to length twelve. Conversely every equality case of Corollary 3 expands to one of the thirteen graphs. The unique selected set recovers the matching and its paths. Thus there are eight classes with the matching distinguished. Forgetting it leaves six graphs, with $1,2,3,3,3,3$ qualifying matchings respectively in some order. We checked every perfect matching by pairing the least unused vertex with each available neighbour in turn. At girth six a triangle after contraction is equivalent to an alternating six-cycle, since its three links must use opposite ends at each pair.
+
+\newpage
+\head{8\quad Counting graphs without marking the set}
+\lead{Computational result 5.} The following counts are for the graphs themselves. A graph contributes once even if it admits several minimum sets. For example, at budget 9 the 17-cycle contributes once although it has 17 minimum sets.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$m$ &4&5&6&7&8&9&10&11&12&13\\
+\midrule
+Budget $2m$ &1&2&5&4&3&1&2&1&2&14\\
+Budget $2m+1$ &1&3&16&66&33&21&2&1&1&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 20, 22 and 24 we use [1], at 25 Theorem 2 and at 26 Section 7. For even budgets through 18, Lemma 3 of [1] forces pairs and a balanced complete bipartite quotient. At odd budgets through 23, Section 1 forces $m$ stars, one a three-vertex path. Equality in Mantel's theorem again forces the balanced complete bipartite graph. Put the path on either side when sizes differ. All other stars are pairs.
+
+Label incidences of pairs as before. On the path use $0,1,2$ in order and require both leaves to occur. In each rectangle sum the absolute differences at its four corners and require at least two. This tests exactly the short cycles, and the leaf requirements give minimum degree two. We encoded a path mark $x$ by the bits $[x\ge1],[x\ge2]$, so that Hamming distance gives the absolute difference. As a second check we built the same arrays column by column, testing each new column against all its predecessors by direct subtraction. With the path on the row side, orient each column at its first row and each pair row at its first column. Sort the remaining columns and restore their multiplicities by multinomial coefficients. At budget 15 the two side choices give 10,080 and 5,076 normalized arrays but only 66 different graphs in total.
+
+\lead{Checks on exhaustion.} For Section 7 we generated the quotients again by adding vertices with independent neighbourhoods, always of minimum degree in the new graph. Deleting a minimum-degree vertex from $n$ vertices with at least $e$ edges leaves at least $e-\fl{2e/n}$ edges, since this expression is nondecreasing in $e$. This gives the pruning thresholds backwards from $(13,36)$. We allowed disconnected intermediates. We then forbade each assignment giving three unchanged corners directly. The resulting words coincide exactly with the orbits of the supplied representatives under quotient automorphisms, renormalizing after each permutation.
+
+The supplement uses BLISS for canonical labelling, VF2 for isomorphism checks and two Boolean solvers via PySAT. The fourteen graphs already differ in their multisets of per-vertex closed-walk count vectors through length 32. The finite counts rely on software. A structural explanation for the eleven odd-cycle cases remains open.
+
+\small\lead{References}
+[1] Bunsen Mathematics. \href{https://bunsen.science/mathematics/girth-fourteen/}{\emph{Maximum order under total domination at girth fourteen}}. Research Note 1, v1.2, 27 December 2026, pp. 2--5, 8. \href{https://github.com/dnncha/bunsen-mathematics/releases/tag/girth14-v1.2}{Versioned supplement}.
+
+[2] T. W. Haynes and P. J. Slater. \href{https://doi.org/10.1002/(SICI)1097-0037(199810)32:3<199::AID-NET4>3.0.CO;2-F}{Paired-domination in graphs}. \emph{Networks} 32 (1998), 199--206.
+
+[3] B. D. McKay and A. Piperno. \href{https://doi.org/10.1016/j.jsc.2013.09.003}{Practical graph isomorphism, II}. \emph{J. Symbolic Computation} 60 (2014), 94--112.
+\end{document}
